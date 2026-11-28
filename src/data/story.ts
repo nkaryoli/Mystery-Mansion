@@ -1,0 +1,68 @@
+export const STORY = {
+  room1: {
+    title: 'El vestíbulo en penumbra',
+    image: '/img/lobby.jpg',
+    clue: 'El reloj marca 09:42. Lee las horas al revés.',
+    puzzleCode: '249',
+    baseText:
+      'La puerta de la mansión Blackwood se cierra de golpe a tu espalda. En la oscuridad apenas distingues [g1] para alumbrarte, mientras sobre la mesilla brilla [g2]. De pronto, oyes un rasguño leve tras [g3] y el aire se vuelve helado.',
+    options: {
+      g1: ['una linterna parpadeante', 'una vela a medio derretir', 'la luz azul del móvil'],
+      g2: ['una llave de latón', 'una nota escrita con tinta roja', 'un reloj de bolsillo parado'],
+      g3: ['la cortina de terciopelo', 'el espejo agrietado', 'la escalera de madera'],
+    },
+  },
+
+  room2: {
+    title: 'El estudio del anticuario',
+    stealthImage: '/img/stealth-study.jpg',
+    riskImage: '/img/risky-study.jpg',
+    stealthText:
+      'Avanzas en silencio pegado a la pared sin despertar a nadie. Al entrar al estudio, la luz de tu linterna roza [g1] sobre el escritorio, mientras en la pared cuelga [g2]. Para abrir el cajón oculto necesitas [g3] sin hacer ruido.',
+    riskText:
+      'Cruzas el pasillo con el pulso acelerado y un chirrido delata tus pasos. Al entrar al estudio, la penumbra revela [g1] sobre el escritorio y [g2] colgando de la pared. Sabes que necesitas [g3] rápido antes de que se oigan pasos en el piso de arriba.',
+    clue: 'Primero la noche, luego lo que abre, después el ave del tejado y al final lo que queda.',
+    puzzleSolution: ['moon', 'key', 'raven', 'skull'],
+    options: {
+      g1: ['una lupa de bronce', 'un tintero seco', 'un cuchillo abrecartas'],
+      g2: [
+        'un cuadro con la mirada torcida',
+        'un mapa antiguo de la casa',
+        'una lámpara de cristal',
+      ],
+      g3: ['una horquilla metálica', 'un pañuelo manchado', 'una moneda pesada'],
+    },
+  },
+
+  room3: {
+    title: 'El sótano y la salida',
+    image: '/img/basement.jpg',
+    clue: 'No es correr, es lo que haces cuando logras escapar.',
+    puzzleCode: 'HUIDA',
+    baseText:
+      'Bajas al sótano y ves el cerrojo final de la mansión. A tu izquierda asoma [g1], en el suelo yace [g2] y sobre el panel metálico destaca [g3]. Es tu última oportunidad para salir antes de que el edificio quede sellado.',
+    options: {
+      g1: ['una rejilla de ventilación floja', 'una tubería goteando', 'un saco de carbón'],
+      g2: ['una palanca oxidada', 'una cuerda anudada', 'un frasco de aceite'],
+      g3: ['un teclado de letras gastadas', 'un interruptor de emergencia', 'una cerradura doble'],
+    },
+  },
+
+  endings: {
+    clean: {
+      title: 'Final 1: Huida limpia',
+      image: '/img/clean-ending.jpg',
+      text: 'Introduces HUIDA, haces palanca en el cerrojo y la puerta cede sin apenas ruido. Sales corriendo a la noche lluviosa y miras atrás por última vez: la mansión queda en silencio y estás a salvo.',
+    },
+    narrow: {
+      title: 'Final 2: Huida por los pelos',
+      image: '/img/final-apurado.jpg',
+      text: 'Tecleas HUIDA a toda prisa y te cuelas por la rejilla justo cuando el cerrojo empieza a echarse. Sales raspado y empapado al exterior, pero libre antes de que la trampa se cierre.',
+    },
+    edge: {
+      title: 'Final 3: Huida al límite',
+      image: '/img/edge-ending.jpg',
+      text: 'El código HUIDA desbloquea el mecanismo en el último segundo. Forcejeas con lo que tienes a mano, el cerrojo salta con un golpe seco y logras salir a la calle con el corazón a mil mientras la puerta se cierra tras de ti.',
+    },
+  },
+} as const
