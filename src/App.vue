@@ -1,7 +1,11 @@
 <script setup lang="ts"></script>
 
 <template>
-  <h1 class="text-red-500 text-5xl  font-display">Hello world</h1>
+  <div class="relative min-h-screen overflow-x-hidden">
+    <main class="relative z-10 w-full flex flex-col items-center">
+      <RouterView />
+    </main>
+  </div>
 </template>
 
 <style scoped></style>
