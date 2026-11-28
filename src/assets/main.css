@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-fondo: #0e1116;
+  --color-superficie: #171c24;
+  --color-superficie-alta: #1f2631;
+  --color-texto: #eceff4;
+  --color-texto-muted: #9aa5b4;
+  --color-acento: #c88a32;
+  --color-error: #d94848;
+  --color-valido: #3ca370;
+
+  --font-display: "Cinzel", "Cormorant Garamond", serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", sans-serif;
+}
