@@ -2,14 +2,14 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-fondo: #0e1116;
-  --color-superficie: #171c24;
-  --color-superficie-alta: #1f2631;
-  --color-texto: #eceff4;
-  --color-texto-muted: #9aa5b4;
-  --color-acento: #c88a32;
+  --color-bg: #0e1116;
+  --color-surface: #171c24;
+  --color-surface-high: #1f2631;
+  --color-text: #eceff4;
+  --color-text-muted: #9aa5b4;
+  --color-accent: #c88a32;
   --color-error: #d94848;
-  --color-valido: #3ca370;
+  --color-valid: #3ca370;
 
   --font-display: "Cinzel", "Cormorant Garamond", serif;
   --font-sans: "Inter", "Plus Jakarta Sans", sans-serif;
