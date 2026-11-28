@@ -1,7 +1,10 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import WelcomeComponent from '@/components/home/WelcomeComponent.vue';
+
+</script>
 <template>
-  <section class="min-h-screen w-full home-bg flex items-center justify-center" >
-    <h1>Home View</h1>
+  <section class="min-h-screen w-full home-bg flex flex-col items-center justify-center" >
+    <WelcomeComponent />
   </section>
 </template>
 <style scoped>
