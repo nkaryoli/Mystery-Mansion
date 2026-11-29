@@ -71,7 +71,7 @@ export const STORY = {
     },
     narrow: {
       title: 'Final 2: Huida por los pelos',
-      image: '//src/assets/images/final-apurado.jpg',
+      image: '/src/assets/images/narrow-ending.jpg',
       text: 'Tecleas HUIDA a toda prisa y te cuelas por la rejilla justo cuando el cerrojo empieza a echarse. Sales raspado y empapado al exterior, pero libre antes de que la trampa se cierre.',
     },
     edge: {
