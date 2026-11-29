@@ -6,24 +6,22 @@ import { useRouter } from "vue-router";
 export type GapStatus = 'idle' | 'correct' | 'partial' | 'error';
 type SolutionMap = Record<GapKey, number>;
 
+const currentRoom = ref<RoomNumber>(1);
+const room2Route = ref < Room2Route>('stealth');
+const selections = ref <GapSelections>({ g1: null, g2: null, g3: null });
+const gapErrors = ref <GapErrors>({ g1: false, g2: false, g3: false });
+const gapsConfirmed = ref<boolean>(false);
+const isPuzzleSolved = ref<boolean>(false);
+const selectedEnding = ref <EndingKey | null>(null);
+const draggedItem = ref<DragItemPayload | null>(null);
+const gapStatuses = ref<Record<GapKey, GapStatus>>({
+  g1: 'idle',
+  g2: 'idle',
+  g3: 'idle',
+});
+
 export function useEscapeGame() {
-  const currentRoom = ref<RoomNumber>(1);
-  const room2Route = ref < Room2Route>('stealth');
-  const selections = ref <GapSelections>({ g1: null, g2: null, g3: null });
-  const gapErrors = ref <GapErrors>({ g1: false, g2: false, g3: false });
-  const gapsConfirmed = ref<boolean>(false);
-  const isPuzzleSolved = ref<boolean>(false);
-  const selectedEnding = ref <EndingKey | null>(null);
-  const draggedItem = ref<DragItemPayload | null>(null);
-
-  const gapStatuses = ref<Record<GapKey, GapStatus>>({
-    g1: 'idle',
-    g2: 'idle',
-    g3: 'idle',
-  })
-
   const router: ReturnType<typeof useRouter> = useRouter();
-
   const gapKeys: readonly GapKey[] = ['g1', 'g2', 'g3'];
 
   const currentRoomData = computed(() => {
@@ -72,6 +70,11 @@ export function useEscapeGame() {
         clue: STORY.room3.clue,
     };
   });
+
+  const currentEndingData = computed(() => {
+    const key = selectedEnding.value ?? 'clean'
+    return STORY.endings[key]
+  })
 
   function selectOption(targetGap: GapKey, payload: DragItemPayload) {
     selections.value[targetGap] = payload.text;
@@ -181,6 +184,13 @@ export function useEscapeGame() {
     }
   }
 
+  function resetGame() {
+    currentRoom.value = 1;
+    room2Route.value = 'stealth';
+    selectedEnding.value = null;
+    clearSelections();
+  }
+
   function onDragStart(text: string, sourceGap: GapKey) {
     const payload: DragItemPayload = {
       text,
@@ -205,12 +215,14 @@ export function useEscapeGame() {
     isPuzzleSolved,
     selectedEnding,
     currentRoomData,
+    currentEndingData,
     draggedItem,
     gapStatuses,
     selectOption,
     clearSelections,
     confirmSelections,
     goToNextRoom,
+    resetGame,
     onDragStart,
     onDrop
   }
