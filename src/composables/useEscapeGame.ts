@@ -49,7 +49,13 @@ export function useEscapeGame() {
         clue: STORY.room3.clue,
       }
     }
-    return STORY.room3;
+    return {
+        title: STORY.room3.title,
+        image: STORY.room3.image,
+        text: STORY.room3.baseText,
+        options: STORY.room3.options,
+        clue: STORY.room3.clue,
+    };
   });
 
   function selectOption(targetGap: GapKey, payload: DragItemPayload) {
