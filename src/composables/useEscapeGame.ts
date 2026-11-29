@@ -1,6 +1,7 @@
 import { STORY } from "@/data/story";
 import type { DragItemPayload, EndingKey, GapErrors, GapKey, GapSelections, Room2Route, RoomNumber } from "@/types/game";
 import { computed, ref } from "vue";
+import { useRouter } from "vue-router";
 
 export type GapStatus = 'idle' | 'correct' | 'partial' | 'error';
 type SolutionMap = Record<GapKey, number>;
@@ -20,6 +21,8 @@ export function useEscapeGame() {
     g2: 'idle',
     g3: 'idle',
   })
+
+  const router: ReturnType<typeof useRouter> = useRouter();
 
   const gapKeys: readonly GapKey[] = ['g1', 'g2', 'g3'];
 
@@ -165,6 +168,19 @@ export function useEscapeGame() {
     isPuzzleSolved.value = allValid;
   }
 
+  function goToNextRoom() {
+    clearSelections();
+
+    if (currentRoom.value === 1) {
+      currentRoom.value = 2;
+    } else if (currentRoom.value === 2) {
+      currentRoom.value = 3;
+    } else if (currentRoom.value === 3) {
+      router.push('/ending');
+      console.log
+    }
+  }
+
   function onDragStart(text: string, sourceGap: GapKey) {
     const payload: DragItemPayload = {
       text,
@@ -194,6 +210,7 @@ export function useEscapeGame() {
     selectOption,
     clearSelections,
     confirmSelections,
+    goToNextRoom,
     onDragStart,
     onDrop
   }
