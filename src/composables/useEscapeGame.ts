@@ -10,6 +10,7 @@ export function useEscapeGame() {
   const gapsConfirmed = ref<boolean>(false);
   const isPuzzleSolved = ref<boolean>(false);
   const selectedEnding = ref <EndingKey | null>(null);
+  const draggedItem = ref<DragItemPayload | null>(null);
 
   const currentRoomData = computed(() => {
     if (currentRoom.value == 1) {
@@ -67,6 +68,43 @@ export function useEscapeGame() {
   function clearSelections() {
     selections.value = { g1: null, g2: null, g3: null };
     gapErrors.value = { g1: false, g2: false, g3: false };
+    gapsConfirmed.value = false;
+    isPuzzleSolved.value = false;
+  }
+
+  function confirmSelections() {
+    let allValid = true;
+    const gapKeys: readonly GapKey[] = ['g1', 'g2', 'g3'];
+
+    for (const key of gapKeys) {
+      const chosen = selections.value[key];
+      const validOptions: readonly string[] = currentRoomData.value.options[key];
+
+      if (chosen !== null && validOptions.includes(chosen)) {
+        gapErrors.value[key] = false;
+      } else {
+        gapErrors.value[key] = true;
+        allValid = false;
+      }
+    }
+
+    gapsConfirmed.value = true;
+    isPuzzleSolved.value = allValid;
+  }
+
+  function onDragStart(text: string, sourceGap: GapKey) {
+    const payload: DragItemPayload = {
+      text,
+      sourceGap,
+    }
+    draggedItem.value = payload;
+  }
+
+  function onDrop(targetGap: GapKey) {
+    if (draggedItem.value != null) {
+      selectOption(targetGap, draggedItem.value)
+    }
+    draggedItem.value = null;
   }
 
   return {
@@ -78,7 +116,11 @@ export function useEscapeGame() {
     isPuzzleSolved,
     selectedEnding,
     currentRoomData,
+    draggedItem,
     selectOption,
     clearSelections,
+    confirmSelections,
+    onDragStart,
+    onDrop
   }
 }
