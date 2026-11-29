@@ -9,7 +9,7 @@ const { currentRoomData, gapErrors, gapStatuses, confirmSelections, onDragStart,
 </script>
 <template>
   <section class="min-h-screen w-full flex flex-col items-center justify-center room-bg" :style="{ backgroundImage: `url(${currentRoomData.image})` }">
-    <div class="mx-auto w-full max-w-4xl sm:p-10 space-y-6 rounded-2xl border border-text-muted/10 bg-surface/30 p-6 text-text shadow-2xl backdrop-blur-xs">
+    <div class="mx-auto w-full max-w-4xl sm:p-10 space-y-6 rounded-2xl border border-text-muted/10 bg-surface/40 p-6 text-text shadow-2xl backdrop-blur-xs">
       <div class="">
         <h1 class="font-display text-4xl font-bold">{{ currentRoomData.title }}</h1>
         <StoryGapText
@@ -40,5 +40,6 @@ const { currentRoomData, gapErrors, gapStatuses, confirmSelections, onDragStart,
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
+  background-color: #0b0d12;
 }
 </style>
