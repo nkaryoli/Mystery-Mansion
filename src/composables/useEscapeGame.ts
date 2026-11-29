@@ -2,6 +2,7 @@ import { STORY } from "@/data/story";
 import type { DragItemPayload, EndingKey, GapErrors, GapKey, GapSelections, Room2Route, RoomNumber } from "@/types/game";
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
+import { useGameAudio } from "./useGameAudio";
 
 export type GapStatus = 'idle' | 'correct' | 'partial' | 'error';
 type SolutionMap = Record<GapKey, number>;
@@ -22,7 +23,13 @@ const gapStatuses = ref<Record<GapKey, GapStatus>>({
 
 export function useEscapeGame() {
   const router: ReturnType<typeof useRouter> = useRouter();
+  const { playSfx, setAmbientTrack } = useGameAudio()
+
   const gapKeys: readonly GapKey[] = ['g1', 'g2', 'g3'];
+
+  const activeRoom2 = computed(() => {
+    return room2Route.value === 'risk' ? STORY.room2.risk : STORY.room2.stealth
+  });
 
   const currentRoomData = computed(() => {
     if (currentRoom.value == 1) {
@@ -35,32 +42,13 @@ export function useEscapeGame() {
         };
     }
     if (currentRoom.value == 2) {
-      if (room2Route.value == 'stealth') {
         return {
-          title: STORY.room2.title,
-          image: STORY.room2.stealthImage,
-          text: STORY.room2.stealthText,
-          options: STORY.room2.options,
-          clue: STORY.room2.clue,
+          title: activeRoom2.value.title,
+          image: activeRoom2.value.image,
+          text: activeRoom2.value.text,
+          options: activeRoom2.value.options,
+          clue: activeRoom2.value.clue,
         }
-      } else if (room2Route.value == 'risk') {
-        return {
-          title: STORY.room2.title,
-          image: STORY.room2.riskImage,
-          text: STORY.room2.riskText,
-          options: STORY.room2.options,
-          clue: STORY.room2.clue,
-        }
-      }
-    }
-    if (currentRoom.value == 3) {
-      return {
-        title: STORY.room3.title,
-        image: STORY.room3.image,
-        text: STORY.room3.baseText,
-        options: STORY.room3.options,
-        clue: STORY.room3.clue,
-      }
     }
     return {
         title: STORY.room3.title,
@@ -96,7 +84,7 @@ export function useEscapeGame() {
       return [STORY.room1.solutions.stealth, STORY.room1.solutions.risk];
     }
     if (currentRoom.value === 2) {
-      return [STORY.room2.solution];
+      return [activeRoom2.value.solution];
     }
     return [STORY.room3.solutions.clean, STORY.room3.solutions.edge, STORY.room3.solutions.narrow];
   }
@@ -130,7 +118,7 @@ export function useEscapeGame() {
         allValid = true;
       }
     } else if (currentRoom.value == 2) {
-      if (matchesSolution(STORY.room2.solution)) {
+      if (matchesSolution(activeRoom2.value.solution)) {
         setAllStatuses('correct');
         allValid = true
       }
@@ -167,6 +155,12 @@ export function useEscapeGame() {
       }
     }
 
+    if (allValid) {
+      playSfx('success', 0.15);
+    } else {
+      playSfx('error', 0.25);
+    }
+
     gapsConfirmed.value = true;
     isPuzzleSolved.value = allValid;
   }
@@ -176,11 +170,23 @@ export function useEscapeGame() {
 
     if (currentRoom.value === 1) {
       currentRoom.value = 2;
+      if (room2Route.value == 'stealth') {
+        setAmbientTrack('/sounds/study-stealth.mp3', 0.4);
+      } else if (room2Route.value == 'risk') {
+        setAmbientTrack('/sounds/study-risk.wav');
+      }
     } else if (currentRoom.value === 2) {
       currentRoom.value = 3;
+      setAmbientTrack('/sounds/basement.wav');
     } else if (currentRoom.value === 3) {
+      if (selectedEnding.value == 'clean') {
+        setAmbientTrack('/sounds/tension2.wav');
+      } else if (selectedEnding.value == 'narrow') {
+        setAmbientTrack('/sounds/tension2.wav');
+      } else if (selectedEnding.value == 'edge') {
+        setAmbientTrack('/sounds/tension2.wav');
+      }
       router.push('/ending');
-      console.log
     }
   }
 
@@ -189,6 +195,7 @@ export function useEscapeGame() {
     room2Route.value = 'stealth';
     selectedEnding.value = null;
     clearSelections();
+    setAmbientTrack('/sounds/home.wav');
   }
 
   function onDragStart(text: string, sourceGap: GapKey) {
