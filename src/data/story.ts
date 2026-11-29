@@ -1,7 +1,7 @@
 export const STORY = {
   room1: {
     title: 'El vestíbulo en penumbra',
-    image: '/img/lobby.jpg',
+    image: '/src/assets/images/lobby.jpg',
     clue: 'El reloj marca 09:42. Lee las horas al revés.',
     puzzleCode: '249',
     baseText:
@@ -15,8 +15,8 @@ export const STORY = {
 
   room2: {
     title: 'El estudio del anticuario',
-    stealthImage: '/img/stealth-study.jpg',
-    riskImage: '/img/risky-study.jpg',
+    stealthImage: '/src/assets/images/stealth-study.jpg',
+    riskImage: '/src/assets/images/risky-study.jpg',
     stealthText:
       'Avanzas en silencio pegado a la pared sin despertar a nadie. Al entrar al estudio, la luz de tu linterna roza [g1] sobre el escritorio, mientras en la pared cuelga [g2]. Para abrir el cajón oculto necesitas [g3] sin hacer ruido.',
     riskText:
@@ -36,7 +36,7 @@ export const STORY = {
 
   room3: {
     title: 'El sótano y la salida',
-    image: '/img/basement.jpg',
+    image: '/src/assets/images/basement.jpg',
     clue: 'No es correr, es lo que haces cuando logras escapar.',
     puzzleCode: 'HUIDA',
     baseText:
@@ -51,17 +51,17 @@ export const STORY = {
   endings: {
     clean: {
       title: 'Final 1: Huida limpia',
-      image: '/img/clean-ending.jpg',
+      image: '/src/assets/images/clean-ending.jpg',
       text: 'Introduces HUIDA, haces palanca en el cerrojo y la puerta cede sin apenas ruido. Sales corriendo a la noche lluviosa y miras atrás por última vez: la mansión queda en silencio y estás a salvo.',
     },
     narrow: {
       title: 'Final 2: Huida por los pelos',
-      image: '/img/final-apurado.jpg',
+      image: '//src/assets/images/final-apurado.jpg',
       text: 'Tecleas HUIDA a toda prisa y te cuelas por la rejilla justo cuando el cerrojo empieza a echarse. Sales raspado y empapado al exterior, pero libre antes de que la trampa se cierre.',
     },
     edge: {
       title: 'Final 3: Huida al límite',
-      image: '/img/edge-ending.jpg',
+      image: '/src/assets/images/edge-ending.jpg',
       text: 'El código HUIDA desbloquea el mecanismo en el último segundo. Forcejeas con lo que tienes a mano, el cerrojo salta con un golpe seco y logras salir a la calle con el corazón a mil mientras la puerta se cierra tras de ti.',
     },
   },
