@@ -2,6 +2,9 @@ import { STORY } from "@/data/story";
 import type { DragItemPayload, EndingKey, GapErrors, GapKey, GapSelections, Room2Route, RoomNumber } from "@/types/game";
 import { computed, ref } from "vue";
 
+export type GapStatus = 'idle' | 'correct' | 'partial' | 'error';
+type SolutionMap = Record<GapKey, number>;
+
 export function useEscapeGame() {
   const currentRoom = ref<RoomNumber>(1);
   const room2Route = ref < Room2Route>('stealth');
@@ -11,6 +14,14 @@ export function useEscapeGame() {
   const isPuzzleSolved = ref<boolean>(false);
   const selectedEnding = ref <EndingKey | null>(null);
   const draggedItem = ref<DragItemPayload | null>(null);
+
+  const gapStatuses = ref<Record<GapKey, GapStatus>>({
+    g1: 'idle',
+    g2: 'idle',
+    g3: 'idle',
+  })
+
+  const gapKeys: readonly GapKey[] = ['g1', 'g2', 'g3'];
 
   const currentRoomData = computed(() => {
     if (currentRoom.value == 1) {
@@ -62,29 +73,91 @@ export function useEscapeGame() {
   function selectOption(targetGap: GapKey, payload: DragItemPayload) {
     selections.value[targetGap] = payload.text;
     gapErrors.value[targetGap] = false;
+    gapStatuses.value[targetGap] = 'idle';
     gapsConfirmed.value = false;
+  }
+
+  function getExpectedText(key: GapKey, sol: SolutionMap): string {
+    return currentRoomData.value.options[key][sol[key]]!;
+  }
+
+  function matchesSolution(sol: SolutionMap): boolean {
+    return gapKeys.every((key) => selections.value[key] === getExpectedText(key, sol));
+  }
+
+  function getRoomSolutions(): SolutionMap[] {
+    if (currentRoom.value === 1) {
+      return [STORY.room1.solutions.stealth, STORY.room1.solutions.risk];
+    }
+    if (currentRoom.value === 2) {
+      return [STORY.room2.solution];
+    }
+    return [STORY.room3.solutions.clean, STORY.room3.solutions.edge, STORY.room3.solutions.narrow];
+  }
+
+  function setAllStatuses(status: GapStatus) {
+    for (const key of gapKeys) {
+      gapStatuses.value[key] = status;
+      gapErrors.value[key] = status === 'error';
+    }
   }
 
   function clearSelections() {
     selections.value = { g1: null, g2: null, g3: null };
     gapErrors.value = { g1: false, g2: false, g3: false };
+    gapStatuses.value = { g1: 'idle', g2: 'idle', g3: 'idle' };
     gapsConfirmed.value = false;
     isPuzzleSolved.value = false;
   }
 
   function confirmSelections() {
-    let allValid = true;
-    const gapKeys: readonly GapKey[] = ['g1', 'g2', 'g3'];
+    let allValid = false;
 
-    for (const key of gapKeys) {
-      const chosen = selections.value[key];
-      const validOptions: readonly string[] = currentRoomData.value.options[key];
+    if (currentRoom.value == 1) {
+      if (matchesSolution(STORY.room1.solutions.stealth)) {
+        room2Route.value = 'stealth';
+        setAllStatuses('correct');
+        allValid = true;
+      } else if (matchesSolution(STORY.room1.solutions.risk)) {
+        room2Route.value = 'risk';
+        setAllStatuses('correct');
+        allValid = true;
+      }
+    } else if (currentRoom.value == 2) {
+      if (matchesSolution(STORY.room2.solution)) {
+        setAllStatuses('correct');
+        allValid = true
+      }
+    } else if (currentRoom.value == 3){
+      if (matchesSolution(STORY.room3.solutions.clean)) {
+        selectedEnding.value = 'clean';
+        setAllStatuses('correct');
+        allValid = true;
+      } else if (matchesSolution(STORY.room3.solutions.edge)) {
+        selectedEnding.value = 'edge';
+        setAllStatuses('correct');
+        allValid = true;
+      } else if (matchesSolution(STORY.room3.solutions.narrow)) {
+        selectedEnding.value = 'narrow';
+        setAllStatuses('correct');
+        allValid = true;
+      }
+    }
 
-      if (chosen !== null && validOptions.includes(chosen)) {
-        gapErrors.value[key] = false;
-      } else {
-        gapErrors.value[key] = true;
-        allValid = false;
+    if (!allValid) {
+      const possibleSolutions = getRoomSolutions();
+
+      for (const key of gapKeys) {
+        const chosen = selections.value[key];
+        const fitsAnyValidSolution = chosen !== null && possibleSolutions.some((sol) => getExpectedText(key, sol) === chosen );
+
+        if (fitsAnyValidSolution) {
+          gapStatuses.value[key] ='partial';
+          gapErrors.value[key] = false;
+        } else {
+          gapStatuses.value[key] = 'error';
+          gapErrors.value[key] = true;
+        }
       }
     }
 
@@ -117,6 +190,7 @@ export function useEscapeGame() {
     selectedEnding,
     currentRoomData,
     draggedItem,
+    gapStatuses,
     selectOption,
     clearSelections,
     confirmSelections,
