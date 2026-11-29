@@ -4,7 +4,7 @@ import OptionBank from '@/components/OptionBank.vue';
 import StoryGapText from '@/components/StoryGapText.vue';
 import { useEscapeGame } from '@/composables/useEscapeGame';
 
-const { currentRoomData, gapErrors, confirmSelections, onDragStart, onDrop, isPuzzleSolved, clearSelections, selections } = useEscapeGame();
+const { currentRoomData, gapErrors, gapStatuses, confirmSelections, onDragStart, onDrop, isPuzzleSolved, clearSelections, selections } = useEscapeGame();
 
 </script>
 <template>
@@ -16,6 +16,7 @@ const { currentRoomData, gapErrors, confirmSelections, onDragStart, onDrop, isPu
           :text="currentRoomData.text"
           :selections="selections"
           :gap-errors="gapErrors"
+          :gap-statuses="gapStatuses"
           @drop-gap="onDrop"
         />
       </div>
