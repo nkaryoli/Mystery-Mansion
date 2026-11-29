@@ -29,7 +29,7 @@ const emit = defineEmits<{
         <div
           v-for="optionText in options[gapKey]"
           :key="optionText"
-          class="text-sm flex items-center gap-2 bg-surface-high cursor-pointer hover:text-accent hover:scale-[103%] transition-all ease-in rounded-lg p-2"
+          class="text-sm flex items-center gap-2 bg-surface-high/70 hover:bg-surface-high/90 cursor-pointer hover:text-accent hover:scale-[103%] transition-all ease-in rounded-lg p-3"
           draggable="true"
           @dragstart="emit('dragStart', optionText, gapKey)"
         >
