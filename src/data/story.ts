@@ -11,6 +11,10 @@ export const STORY = {
       g2: ['una llave de latón', 'una nota escrita con tinta roja', 'un reloj de bolsillo parado'],
       g3: ['la cortina de terciopelo', 'el espejo agrietado', 'la escalera de madera'],
     },
+    solutions: {
+      stealth: { g1: 0, g2: 0, g3: 0 },
+      risk: { g1: 2, g2: 1, g3: 2 },
+    },
   },
 
   room2: {
@@ -32,6 +36,7 @@ export const STORY = {
       ],
       g3: ['una horquilla metálica', 'un pañuelo manchado', 'una moneda pesada'],
     },
+    solution: { g1: 0, g2: 1, g3: 0 },
   },
 
   room3: {
@@ -45,6 +50,16 @@ export const STORY = {
       g1: ['una rejilla de ventilación floja', 'una tubería goteando', 'un saco de carbón'],
       g2: ['una palanca oxidada', 'una cuerda anudada', 'un frasco de aceite'],
       g3: ['un teclado de letras gastadas', 'un interruptor de emergencia', 'una cerradura doble'],
+    },
+    solution: {
+      g1: 'una linterna parpadeante',
+      g2: 'una llave de latón',
+      g3: 'la cortina de terciopelo',
+    },
+    solutions: {
+      clean: { g1: 0, g2: 0, g3: 0 },
+      narrow: { g1: 0, g2: 1, g3: 0 },
+      edge: { g1: 1, g2: 0, g3: 0 },
     },
   },
 
