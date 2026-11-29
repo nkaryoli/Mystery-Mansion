@@ -9,9 +9,9 @@ const { currentRoomData, gapErrors, gapStatuses, confirmSelections, onDragStart,
 </script>
 <template>
   <section class="min-h-screen w-full flex flex-col items-center justify-center room-bg" :style="{ backgroundImage: `url(${currentRoomData.image})` }">
-    <div class="mx-auto w-full max-w-4xl sm:p-10 space-y-6 rounded-2xl border border-text-muted/10 bg-surface/40 p-6 text-text shadow-2xl backdrop-blur-xs">
-      <div class="">
-        <h1 class="font-display text-4xl font-bold">{{ currentRoomData.title }}</h1>
+    <div class="mx-auto w-full max-w-4xl sm:p-10 space-y-6 rounded-2xl border border-text-muted/0 bg-surface/40 p-6 text-text shadow-xl shadow-accent/15 backdrop-blur-xs">
+      <div class="space-y-6">
+        <h1 class="font-display text-4xl text-accent font-bold">{{ currentRoomData.title }}</h1>
         <StoryGapText
           :text="currentRoomData.text"
           :selections="selections"
