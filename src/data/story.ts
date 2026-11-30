@@ -42,7 +42,7 @@ export const STORY = {
   room2: {
     stealth: {
       title: 'El estudio del anticuario',
-      image: '/src/assets/images/stealth-study.jpg',
+      image: '/src/assets/images/stealth-study1.jpg',
       text: 'Avanzas en silencio pegado a la pared sin despertar a nadie. Al entrar al estudio, la luz de tu linterna roza [g1] sobre el escritorio, mientras en la pared cuelga [g2]. Para abrir el cajón oculto necesitas [g3] sin hacer ruido.',
       clue: 'Primero la noche, luego lo que abre, después el ave del tejado y al final lo que queda.',
       puzzleSolution: ['moon', 'key', 'raven', 'skull'],
@@ -59,7 +59,7 @@ export const STORY = {
     },
     risk: {
       title: 'La galería de retratos',
-      image: '/src/assets/images/risk-study.jpg',
+      image: '/src/assets/images/risk-study1.jpg',
       text: 'Cruzas el pasillo con el pulso acelerado y un chirrido delata tus pasos. La puerta principal queda bloqueada, así que te desvías hacia una galería alargada: sobre una consola descansa [g1], frente a ti cuelga [g2] y junto al paso secreto distingues [g3] antes de que se oigan pasos arriba.',
       clue: 'La cera fría no ilumina, la mirada rota señala el cuadro y el mecanismo se esconde detrás de la madera.',
       puzzleSolution: ['moon', 'key', 'raven', 'skull'],
