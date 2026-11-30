@@ -1,19 +1,32 @@
 import { STORY } from "@/data/story";
 import type { DragItemPayload, EndingKey, GapErrors, GapKey, GapSelections, Room2Route, RoomNumber } from "@/types/game";
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { useGameAudio } from "./useGameAudio";
 
 export type GapStatus = 'idle' | 'correct' | 'partial' | 'error';
 type SolutionMap = Record<GapKey, number>;
 
-const currentRoom = ref<RoomNumber>(1);
-const room2Route = ref < Room2Route>('stealth');
+const STORAGE_KEY = 'blackwood_escape_state';
+
+function loadSavedState() {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+const saved = loadSavedState();
+
+const currentRoom = ref<RoomNumber>(saved?.currentRoom ?? 1);
+const room2Route = ref<Room2Route>(saved?.room2Route ?? 'stealth');
 const selections = ref <GapSelections>({ g1: null, g2: null, g3: null });
 const gapErrors = ref <GapErrors>({ g1: false, g2: false, g3: false });
 const gapsConfirmed = ref<boolean>(false);
 const isPuzzleSolved = ref<boolean>(false);
-const selectedEnding = ref <EndingKey | null>(null);
+const selectedEnding = ref<EndingKey | null>(saved?.selectedEnding ?? null);
 const draggedItem = ref<DragItemPayload | null>(null);
 const gapStatuses = ref<Record<GapKey, GapStatus>>({
   g1: 'idle',
@@ -23,7 +36,7 @@ const gapStatuses = ref<Record<GapKey, GapStatus>>({
 
 export function useEscapeGame() {
   const router: ReturnType<typeof useRouter> = useRouter();
-  const { playSfx, setAmbientTrack } = useGameAudio()
+  const { playSfx, setAmbientTrack, clearReloadPause } = useGameAudio();
 
   const gapKeys: readonly GapKey[] = ['g1', 'g2', 'g3'];
 
@@ -33,29 +46,29 @@ export function useEscapeGame() {
 
   const currentRoomData = computed(() => {
     if (currentRoom.value == 1) {
-        return {
-          title: STORY.room1.title,
-          image: STORY.room1.image,
-          text: STORY.room1.baseText,
-          options: STORY.room1.options,
-          clue: STORY.room1.clue,
-        };
+      return {
+        title: STORY.room1.title,
+        image: STORY.room1.image,
+        text: STORY.room1.baseText,
+        options: STORY.room1.options,
+        clue: STORY.room1.clue,
+      };
     }
     if (currentRoom.value == 2) {
-        return {
-          title: activeRoom2.value.title,
-          image: activeRoom2.value.image,
-          text: activeRoom2.value.text,
-          options: activeRoom2.value.options,
-          clue: activeRoom2.value.clue,
-        }
+      return {
+        title: activeRoom2.value.title,
+        image: activeRoom2.value.image,
+        text: activeRoom2.value.text,
+        options: activeRoom2.value.options,
+        clue: activeRoom2.value.clue,
+      }
     }
     return {
-        title: STORY.room3.title,
-        image: STORY.room3.image,
-        text: STORY.room3.baseText,
-        options: STORY.room3.options,
-        clue: STORY.room3.clue,
+      title: STORY.room3.title,
+      image: STORY.room3.image,
+      text: STORY.room3.baseText,
+      options: STORY.room3.options,
+      clue: STORY.room3.clue,
     };
   });
 
@@ -63,6 +76,27 @@ export function useEscapeGame() {
     const key = selectedEnding.value ?? 'clean'
     return STORY.endings[key]
   })
+
+  watch([currentRoom, room2Route, selectedEnding], ([room, route, ending]) => {
+    sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ currentRoom: room, room2Route: route, selectedEnding: ending }),
+    )
+  })
+
+  function syncRoomAmbient() {
+    if (currentRoom.value === 1) {
+      setAmbientTrack('/sounds/lobby.wav', 0.5)
+    } else if (currentRoom.value === 2) {
+      if (room2Route.value === 'stealth') {
+        setAmbientTrack('/sounds/study-stealth.mp3', 0.4)
+      } else {
+        setAmbientTrack('/sounds/study-risk.wav')
+      }
+    } else if (currentRoom.value === 3) {
+      setAmbientTrack('/sounds/basement.wav')
+    }
+  }
 
   function selectOption(targetGap: GapKey, payload: DragItemPayload) {
     selections.value[targetGap] = payload.text;
@@ -167,11 +201,12 @@ export function useEscapeGame() {
 
   function goToNextRoom() {
     clearSelections();
+    clearReloadPause();
 
     if (currentRoom.value === 1) {
       currentRoom.value = 2;
       if (room2Route.value == 'stealth') {
-        setAmbientTrack('/sounds/study-stealth.mp3', 0.4);
+        setAmbientTrack('/sounds/study-stealth.mp3', 0.6);
       } else if (room2Route.value == 'risk') {
         setAmbientTrack('/sounds/study-risk.wav');
       }
@@ -191,6 +226,7 @@ export function useEscapeGame() {
   }
 
   function resetGame() {
+    sessionStorage.removeItem(STORAGE_KEY);
     currentRoom.value = 1;
     room2Route.value = 'stealth';
     selectedEnding.value = null;
@@ -231,6 +267,7 @@ export function useEscapeGame() {
     goToNextRoom,
     resetGame,
     onDragStart,
-    onDrop
+    onDrop,
+    syncRoomAmbient,
   }
 }
