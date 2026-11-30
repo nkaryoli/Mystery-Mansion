@@ -3,9 +3,11 @@ import { useRouter } from 'vue-router';
 import WelcomeComponent from '@/components/home/WelcomeComponent.vue';
 import { useGameAudio } from '@/composables/useGameAudio';
 import ButtonComponent from '@/components/ButtonComponent.vue';
+import { useEscapeGame } from '@/composables/useEscapeGame';
 
 const router: ReturnType<typeof useRouter> = useRouter();
 const { hasEnteredAtmosphere, markAtmosphereEntered, setAmbientTrack, playSfx } = useGameAudio();
+const { resetGame } = useEscapeGame();
 
 const HOME_TRACK = '/sounds/home.wav';
 
@@ -15,6 +17,7 @@ function enterAtmosphere() {
 }
 
 const handleStart = (): void => {
+  resetGame();
   router.push('/room');
   setAmbientTrack('/sounds/lobby.wav', 0.5);
   setTimeout(() => {

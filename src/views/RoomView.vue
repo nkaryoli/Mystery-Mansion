@@ -3,9 +3,14 @@ import ButtonComponent from '@/components/ButtonComponent.vue';
 import OptionBank from '@/components/OptionBank.vue';
 import StoryGapText from '@/components/StoryGapText.vue';
 import { useEscapeGame } from '@/composables/useEscapeGame';
+import { useGameAudio } from '@/composables/useGameAudio';
 
-const { currentRoomData, gapErrors, gapStatuses, confirmSelections, onDragStart, onDrop, isPuzzleSolved, clearSelections, selections, goToNextRoom } = useEscapeGame();
+const { currentRoomData, gapErrors, gapStatuses, confirmSelections, onDragStart, onDrop, isPuzzleSolved, clearSelections, selections, goToNextRoom, syncRoomAmbient } = useEscapeGame();
+const { isReloadPaused, resumeAfterReload } = useGameAudio();
 
+function handleResume() {
+  resumeAfterReload(syncRoomAmbient);
+}
 </script>
 <template>
   <section class="min-h-screen w-full flex flex-col items-center justify-center gap-6 room-bg" :style="{ backgroundImage: `url(${currentRoomData.image})` }">
@@ -37,6 +42,17 @@ const { currentRoomData, gapErrors, gapStatuses, confirmSelections, onDragStart,
       Siguiente
     </ButtonComponent></div>
   </section>
+  <div
+    v-if="isReloadPaused"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-[#0b0d12]/95 px-6 text-center text-text backdrop-blur-xs"
+  >
+    <p class="text-2xl uppercase tracking-[0.25em] text-text-muted">
+      Partida pausada
+    </p>
+    <ButtonComponent variant="primary" @click="handleResume">
+      Reanudar <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play preview-icon"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+    </ButtonComponent>
+  </div>
 </template>
 <style scoped>
 .room-bg {
