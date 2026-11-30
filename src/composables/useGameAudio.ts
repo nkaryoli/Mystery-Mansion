@@ -12,6 +12,7 @@ const sfx = {
 }
 
 const hasEnteredAtmosphere = ref(false);
+const isReloadPaused = ref(false);
 
 export function useGameAudio() {
   // function startAmbient() {
@@ -50,6 +51,23 @@ export function useGameAudio() {
     }
   }
 
+  if (typeof window !== 'undefined') {
+    const navEntries = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+    if (navEntries[0]?.type === 'reload') {
+      isReloadPaused.value = true
+    }
+  }
+
+  function resumeAfterReload(onResume?: () => void) {
+    isReloadPaused.value = false
+    onResume?.();
+  }
+
+  function clearReloadPause() {
+    isReloadPaused.value = false;
+    console.log(isReloadPaused.value);
+  }
+
   function playSfx(name: keyof typeof sfx, volume = 0.5) {
     if (isMuted.value) return;
 
@@ -77,9 +95,12 @@ export function useGameAudio() {
   return {
     isMuted,
     hasEnteredAtmosphere,
+    isReloadPaused,
     markAtmosphereEntered,
     setAmbientTrack,
     playSfx,
     toggleMute,
+    resumeAfterReload,
+    clearReloadPause,
   }
 }
