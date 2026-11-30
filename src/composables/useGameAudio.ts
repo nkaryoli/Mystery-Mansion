@@ -5,7 +5,7 @@ let ambientAudio: HTMLAudioElement | null = null;
 let currentTrackSrc = '';
 
 const sfx = {
-  drop: new Audio('/sounds/drop.wav'),
+  drop: new Audio('/sounds/drop.mp3'),
   success: new Audio('/sounds/success.mp3'),
   error: new Audio('/sounds/error.wav'),
   door: new Audio('/sounds/door.wav'),
