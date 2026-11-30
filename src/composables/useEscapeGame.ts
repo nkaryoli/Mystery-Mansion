@@ -3,11 +3,17 @@ import type { DragItemPayload, EndingKey, GapErrors, GapKey, GapSelections, Room
 import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { useGameAudio } from "./useGameAudio";
+import { navigateWithinApp } from "@/router/navigation";
 
 export type GapStatus = 'idle' | 'correct' | 'partial' | 'error';
 type SolutionMap = Record<GapKey, number>;
 
 const STORAGE_KEY = 'blackwood_escape_state';
+const ENDING_AMBIENT_TRACKS: Record<EndingKey, string> = {
+  clean: '/sounds/tension2.wav',
+  narrow: '/sounds/tension3.wav',
+  edge: '/sounds/tension5.wav',
+};
 
 function loadSavedState() {
   try {
@@ -96,6 +102,11 @@ export function useEscapeGame() {
     } else if (currentRoom.value === 3) {
       setAmbientTrack('/sounds/basement.wav')
     }
+  }
+
+  function syncEndingAmbient() {
+    const ending = selectedEnding.value ?? 'clean';
+    setAmbientTrack(ENDING_AMBIENT_TRACKS[ending]);
   }
 
   function selectOption(targetGap: GapKey, payload: DragItemPayload) {
@@ -214,14 +225,8 @@ export function useEscapeGame() {
       currentRoom.value = 3;
       setAmbientTrack('/sounds/basement.wav');
     } else if (currentRoom.value === 3) {
-      if (selectedEnding.value == 'clean') {
-        setAmbientTrack('/sounds/tension2.wav');
-      } else if (selectedEnding.value == 'narrow') {
-        setAmbientTrack('/sounds/tension2.wav');
-      } else if (selectedEnding.value == 'edge') {
-        setAmbientTrack('/sounds/tension2.wav');
-      }
-      router.push('/ending');
+      syncEndingAmbient();
+      void navigateWithinApp(() => router.push('/ending'));
     }
   }
 
@@ -269,5 +274,6 @@ export function useEscapeGame() {
     onDragStart,
     onDrop,
     syncRoomAmbient,
+    syncEndingAmbient,
   }
 }
