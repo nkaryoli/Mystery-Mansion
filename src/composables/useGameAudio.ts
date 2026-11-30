@@ -14,19 +14,12 @@ const sfx = {
 const hasEnteredAtmosphere = ref(false);
 const isReloadPaused = ref(false);
 
+if (typeof window !== 'undefined') {
+  const navEntries = window.performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  isReloadPaused.value = navEntries[0]?.type === 'reload';
+}
+
 export function useGameAudio() {
-  // function startAmbient() {
-  //   if (!ambientAudio) {
-  //     ambientAudio = new Audio('/sounds/ambient.wav')
-  //     ambientAudio.loop = true
-  //     ambientAudio.volume = 0.25
-  //   }
-  //   if (!isMuted.value) {
-  //     ambientAudio.play().catch((error: unknown) => {
-  //       console.warn('No se pudo iniciar el audio ambiental:', error);
-  //     })
-  //   }
-  // }
 
   function setAmbientTrack(src: string, volume = 0.25) {
     if (currentTrackSrc === src && ambientAudio) {
@@ -51,13 +44,6 @@ export function useGameAudio() {
     }
   }
 
-  if (typeof window !== 'undefined') {
-    const navEntries = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
-    if (navEntries[0]?.type === 'reload') {
-      isReloadPaused.value = true
-    }
-  }
-
   function resumeAfterReload(onResume?: () => void) {
     isReloadPaused.value = false
     onResume?.();
@@ -65,7 +51,6 @@ export function useGameAudio() {
 
   function clearReloadPause() {
     isReloadPaused.value = false;
-    console.log(isReloadPaused.value);
   }
 
   function playSfx(name: keyof typeof sfx, volume = 0.5) {
