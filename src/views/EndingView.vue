@@ -4,23 +4,26 @@ import { useRouter } from 'vue-router';
 import ButtonComponent from '@/components/ButtonComponent.vue';
 import { useEscapeGame } from '@/composables/useEscapeGame';
 import { useGameAudio } from '@/composables/useGameAudio';
+import { navigateWithinApp } from '@/router/navigation';
 
 const router = useRouter();
-const { selectedEnding, currentEndingData, resetGame, syncRoomAmbient } = useEscapeGame();
+const { selectedEnding, currentEndingData, resetGame, syncEndingAmbient } = useEscapeGame();
 const { isReloadPaused, resumeAfterReload } = useGameAudio();
 
 function handleResume() {
-  resumeAfterReload(syncRoomAmbient);
+  resumeAfterReload(syncEndingAmbient);
 }
 onMounted(() => {
   if (!selectedEnding.value) {
-    router.replace('/');
+    void navigateWithinApp(() => router.replace('/'));
+    return;
   }
+
 });
 
 function playAgain() {
   resetGame();
-  router.push('/');
+  void navigateWithinApp(() => router.push('/'));
 }
 </script>
 
