@@ -248,11 +248,13 @@ export function useEscapeGame() {
   }
 
   function onDrop(targetGap: GapKey) {
-    playSfx('drop', 0.6);
-    if (draggedItem.value != null) {
+    if (draggedItem.value != null && targetGap == draggedItem.value.sourceGap) {
       selectOption(targetGap, draggedItem.value);
+      playSfx('drop', 0.6);
+    } else if (draggedItem.value != null && targetGap != draggedItem.value.sourceGap) {
+      playSfx('error', 0.25);
     }
-    draggedItem.value = null;
+    draggedItem.value = null
   }
 
   return {
