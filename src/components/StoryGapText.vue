@@ -77,7 +77,7 @@ function handleDrop(key: GapKey) {
 </script>
 
 <template>
-  <p class="leading-loose text-base sm:text-lg text-text">
+  <p class="leading-loose text-base text-text">
     <template v-for="(part, index) in parts" :key="index">
       <span
         v-if="getGapKey(part)"
