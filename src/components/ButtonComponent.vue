@@ -34,7 +34,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'px-3 py-1.5 text-xs tracking-wide rounded-md',
+  sm: 'px-3 py-2 text-xs tracking-wide rounded-md',
   md: 'px-5 py-2.5 text-sm tracking-wider rounded-lg',
   lg: 'px-7 py-3.5 text-base tracking-widest rounded-xl',
 };
