@@ -100,13 +100,13 @@ export function useEscapeGame() {
         setAmbientTrack('/sounds/study-risk.wav')
       }
     } else if (currentRoom.value === 3) {
-      setAmbientTrack('/sounds/basement.wav')
+      setAmbientTrack('/sounds/basement.wav', 0.025)
     }
   }
 
   function syncEndingAmbient() {
     const ending = selectedEnding.value ?? 'clean';
-    setAmbientTrack(ENDING_AMBIENT_TRACKS[ending]);
+    setAmbientTrack(ENDING_AMBIENT_TRACKS[ending], 0.05);
   }
 
   function selectOption(targetGap: GapKey, payload: DragItemPayload) {
@@ -223,7 +223,7 @@ export function useEscapeGame() {
       }
     } else if (currentRoom.value === 2) {
       currentRoom.value = 3;
-      setAmbientTrack('/sounds/basement.wav');
+      setAmbientTrack('/sounds/basement.wav', 0.025);
     } else if (currentRoom.value === 3) {
       syncEndingAmbient();
       void navigateWithinApp(() => router.push('/ending'));
