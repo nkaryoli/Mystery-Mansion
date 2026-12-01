@@ -35,7 +35,7 @@ const handleStart = (): void => {
       Entra en la partida
     </h1>
     <ButtonComponent variant="primary" @click="enterAtmosphere">
-      Entrar y activar sonido
+      Entrar
     </ButtonComponent>
   </div>
   <section class="min-h-screen w-full home-bg flex flex-col items-center justify-center">
