@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { useRouter } from 'vue-router';
+import AmbientBackdrop from '@/components/AmbientBackdrop.vue';
 import WelcomeComponent from '@/components/home/WelcomeComponent.vue';
 import { useGameAudio } from '@/composables/useGameAudio';
 import ButtonComponent from '@/components/ButtonComponent.vue';
@@ -11,6 +12,7 @@ const { hasEnteredAtmosphere, markAtmosphereEntered, setAmbientTrack, playSfx } 
 const { resetGame } = useEscapeGame();
 
 const HOME_TRACK = '/sounds/home.wav';
+const HOME_IMAGE = '/src/assets/images/home.jpg';
 
 function enterAtmosphere() {
   markAtmosphereEntered();
@@ -20,33 +22,41 @@ function enterAtmosphere() {
 const handleStart = (): void => {
   resetGame();
   void navigateWithinApp(() => router.push('/room'));
-  setAmbientTrack('/sounds/lobby.wav', 0.5);
+  setAmbientTrack('/sounds/lobby.wav', 1);
   setTimeout(() => {
     playSfx('door', 0.88);
-  }, 3000);
+  }, 2000);
+  setTimeout(() => {
+    playSfx('doorClose', 1);
+  }, 4500);
 };
 </script>
 <template>
-  <div v-if="!hasEnteredAtmosphere" class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-[#0b0d12]/95 px-6 text-center text-text backdrop-blur-xs">
-    <p class="text-xs uppercase tracking-[0.25em] text-text-muted">
-      Experiencia con sonido
-    </p>
-    <h1 class="font-display text-3xl sm:text-5xl font-bold">
-      Entra en la partida
-    </h1>
-    <ButtonComponent variant="primary" @click="enterAtmosphere">
-      Entrar
-    </ButtonComponent>
+  <div class="relative min-h-screen w-full overflow-hidden">
+    <Transition name="overlay-fade">
+      <div
+        v-if="!hasEnteredAtmosphere"
+        class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-[#0b0d12]/95 px-6 text-center text-text backdrop-blur-xs"
+      >
+        <p class="animate-reveal-up text-xs uppercase tracking-[0.25em] text-text-muted" style="--stagger: 0">
+          Experiencia con sonido
+        </p>
+        <h1 class="animate-reveal-up font-display text-3xl font-bold sm:text-5xl" style="--stagger: 1">
+          Entra en la partida
+        </h1>
+        <div class="animate-reveal-up" style="--stagger: 2">
+          <ButtonComponent variant="primary" @click="enterAtmosphere">
+            Entrar
+          </ButtonComponent>
+        </div>
+      </div>
+    </Transition>
+
+    <section class="relative flex min-h-screen w-full flex-col items-center justify-center p-4">
+      <AmbientBackdrop :image="HOME_IMAGE" />
+      <div class="relative z-10 w-full">
+        <WelcomeComponent @start="handleStart" />
+      </div>
+    </section>
   </div>
-  <section class="min-h-screen w-full home-bg flex flex-col items-center justify-center">
-    <WelcomeComponent @start="handleStart" />
-  </section>
 </template>
-<style scoped>
-.home-bg {
-  background-image: url('/src/assets/images/home.jpg');
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-}
-</style>
