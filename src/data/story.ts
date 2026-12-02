@@ -17,28 +17,6 @@ export const STORY = {
     },
   },
 
-  // room2: {
-  //   title: 'El estudio del anticuario',
-  //   stealthImage: '/src/assets/images/stealth-study.jpg',
-  //   riskImage: '/src/assets/images/risky-study.jpg',
-  //   stealthText:
-  //     'Avanzas en silencio pegado a la pared sin despertar a nadie. Al entrar al estudio, la luz de tu linterna roza [g1] sobre el escritorio, mientras en la pared cuelga [g2]. Para abrir el cajón oculto necesitas [g3] sin hacer ruido.',
-  //   riskText:
-  //     'Cruzas el pasillo con el pulso acelerado y un chirrido delata tus pasos. Al entrar al estudio, la penumbra revela [g1] sobre el escritorio y [g2] colgando de la pared. Sabes que necesitas [g3] rápido antes de que se oigan pasos en el piso de arriba.',
-  //   clue: 'Primero la noche, luego lo que abre, después el ave del tejado y al final lo que queda.',
-  //   puzzleSolution: ['moon', 'key', 'raven', 'skull'],
-  //   options: {
-  //     g1: ['una lupa de bronce', 'un tintero seco', 'un cuchillo abrecartas'],
-  //     g2: [
-  //       'un cuadro con la mirada torcida',
-  //       'un mapa antiguo de la casa',
-  //       'una lámpara de cristal',
-  //     ],
-  //     g3: ['una horquilla metálica', 'un pañuelo manchado', 'una moneda pesada'],
-  //   },
-  //   solution: { g1: 0, g2: 1, g3: 0 },
-  // },
-
   room2: {
     stealth: {
       title: 'El estudio del anticuario',
