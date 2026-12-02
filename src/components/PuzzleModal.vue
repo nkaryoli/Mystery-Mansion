@@ -7,6 +7,7 @@ import PuzzleHint from '@/components/puzzle/PuzzleHint.vue';
 import SymbolsSequenceInput from '@/components/puzzle/SymbolsSequenceInput.vue';
 import WordCodeInput from '@/components/puzzle/WordCodeInput.vue';
 import type { PuzzleSubmission, PuzzleSymbol, RoomPuzzleConfig } from '@/types/game';
+import { useEscapeGame } from '@/composables/useEscapeGame';
 
 const PUZZLE_TITLES: Record<RoomPuzzleConfig['kind'], string> = {
   code: 'Cerradura numérica',
@@ -27,7 +28,6 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{
-  close: [];
   submit: [submission: PuzzleSubmission];
   clearError: [];
 }>();
@@ -36,6 +36,7 @@ const showHint = ref(false);
 const digits = ref<number[]>([0, 0, 0]);
 const selectedSymbols = ref<PuzzleSymbol[]>([]);
 const wordInput = ref('');
+const { goToNextRoom } = useEscapeGame();
 
 const modalTitle = computed(() => PUZZLE_TITLES[props.puzzle.kind]);
 
@@ -82,7 +83,6 @@ function handleVerify() {
     :open="open"
     eyebrow="Mecanismo de salida"
     :title="modalTitle"
-    @close="emit('close')"
   >
     <PuzzleHint v-model:open="showHint" :hint="puzzle.hint" />
 
@@ -114,12 +114,17 @@ function handleVerify() {
     </p>
 
     <template #footer>
-      <ButtonComponent variant="secondary" @click="emit('close')">
-        {{ solved ? 'Cerrar' : 'Cancelar' }}
-      </ButtonComponent>
       <ButtonComponent v-if="!solved" variant="primary" @click="handleVerify">
         Comprobar
       </ButtonComponent>
+      <ButtonComponent
+          variant="success"
+          :disabled="!solved"
+          :class="{ 'animate-unlock-pulse': solved }"
+          @click="goToNextRoom"
+        >
+          Siguiente
+        </ButtonComponent>
     </template>
   </BaseModal>
 </template>

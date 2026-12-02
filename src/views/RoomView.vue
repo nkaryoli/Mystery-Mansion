@@ -20,12 +20,10 @@ const {
   areGapsSolved,
   clearSelections,
   selections,
-  goToNextRoom,
   syncRoomAmbient,
   resetGame,
   isLockSolved,
   lockError,
-  canAdvance,
   isPuzzleModalOpen,
   closePuzzleModal,
   clearLockError,
@@ -78,7 +76,7 @@ function goToHome() {
         </div>
       </Transition>
 
-      <div class="absolute bottom-0 right-0 z-20 flex w-full max-w-4xl justify-end gap-6 p-3">
+      <div class="absolute bottom-3 z-20 flex w-full max-w-4xl justify-center gap-6 p-3">
         <ButtonComponent variant="secondary" @click="clearSelections">
           Limpiar
         </ButtonComponent>
@@ -87,21 +85,8 @@ function goToHome() {
         </ButtonComponent>
       </div>
 
-      <div class="absolute top-0 right-0 z-20 flex w-full justify-between p-3">
-        <ButtonComponent variant="secondary" @click="goToHome">
-          Home
-        </ButtonComponent>
-        <ButtonComponent
-          variant="success"
-          :disabled="!canAdvance"
-          :class="{ 'animate-unlock-pulse': canAdvance }"
-          @click="goToNextRoom"
-        >
-          Siguiente
-        </ButtonComponent>
-      </div>
     </section>
-
+    
     <Transition name="overlay-fade">
       <div
         v-if="isReloadPaused"
@@ -118,6 +103,11 @@ function goToHome() {
         </div>
       </div>
     </Transition>
+    <div class="absolute top-0 right-0 z-20 flex w-full justify-between p-3">
+      <ButtonComponent variant="secondary" size="sm" @click="goToHome">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-arrow-left preview-icon"><path d="M12.343 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .709-1.527l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10.001v2.354"/><path d="m18 15-3 3"/><path d="M21 18h-6l3 3"/><path d="M9 21v-8a1 1 0 0 1 1-.999h4a1 1 0 0 1 .857.485"/></svg>
+      </ButtonComponent>
+    </div>
     <PuzzleModal
       :open="isPuzzleModalOpen"
       :puzzle="currentRoomData.puzzle"
