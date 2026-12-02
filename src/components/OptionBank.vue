@@ -16,25 +16,26 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="grid grid-cols-3 gap-6 text-text">
+  <div class="grid grid-cols-1 gap-6 text-text sm:grid-cols-3">
     <div
-      v-for="gapKey in gapKeys"
+      v-for="(gapKey, colIndex) in gapKeys"
       :key="gapKey"
-      class="rounded-xl "
+      class="rounded-xl"
     >
       <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-text-muted">
         hueco {{ gapKey }}
       </p>
       <div class="flex flex-col gap-3">
         <div
-          v-for="optionText in options[gapKey]"
+          v-for="(optionText, optIndex) in options[gapKey]"
           :key="optionText"
-          class="text-sm flex items-center gap-2 bg-surface-high/70 hover:bg-surface-high/90 cursor-pointer hover:text-accent hover:scale-[103%] transition-all ease-in rounded-lg p-3"
+          class="animate-reveal-up group flex cursor-grab items-center gap-2 rounded-lg border border-text-muted/15 bg-surface-high/70 p-3 text-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface-high/95 hover:text-accent hover:shadow-md hover:shadow-accent/10 active:scale-[0.97] active:cursor-grabbing"
+          :style="{ '--stagger': colIndex * 2 + optIndex + 1 }"
           draggable="true"
           @dragstart="emit('dragStart', optionText, gapKey)"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grip-vertical preview-icon"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>
-          {{ optionText }}
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grip-vertical preview-icon shrink-0 text-text-muted transition-colors duration-200 group-hover:text-accent"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>
+          <span>{{ optionText }}</span>
         </div>
       </div>
     </div>
