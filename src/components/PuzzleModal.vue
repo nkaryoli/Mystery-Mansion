@@ -1,0 +1,125 @@
+<script lang="ts" setup>
+import { computed, ref, watch } from 'vue';
+import BaseModal from '@/components/BaseModal.vue';
+import ButtonComponent from '@/components/ButtonComponent.vue';
+import CodeLockInput from '@/components/puzzle/CodeLockInput.vue';
+import PuzzleHint from '@/components/puzzle/PuzzleHint.vue';
+import SymbolsSequenceInput from '@/components/puzzle/SymbolsSequenceInput.vue';
+import WordCodeInput from '@/components/puzzle/WordCodeInput.vue';
+import type { PuzzleSubmission, PuzzleSymbol, RoomPuzzleConfig } from '@/types/game';
+
+const PUZZLE_TITLES: Record<RoomPuzzleConfig['kind'], string> = {
+  code: 'Cerradura numérica',
+  symbols: 'Altar de símbolos',
+  word: 'Panel de acceso',
+};
+
+const props = withDefaults(
+  defineProps<{
+    open: boolean;
+    puzzle: RoomPuzzleConfig;
+    solved: boolean;
+    error?: boolean;
+  }>(),
+  {
+    error: false,
+  },
+);
+
+const emit = defineEmits<{
+  close: [];
+  submit: [submission: PuzzleSubmission];
+  clearError: [];
+}>();
+
+const showHint = ref(false);
+const digits = ref<number[]>([0, 0, 0]);
+const selectedSymbols = ref<PuzzleSymbol[]>([]);
+const wordInput = ref('');
+
+const modalTitle = computed(() => PUZZLE_TITLES[props.puzzle.kind]);
+
+function resetLocalInputs() {
+  showHint.value = false;
+  digits.value = [0, 0, 0];
+  selectedSymbols.value = [];
+  wordInput.value = '';
+}
+
+watch(
+  () => [props.open, props.puzzle],
+  ([isOpen]) => {
+    if (isOpen) {
+      resetLocalInputs();
+      emit('clearError');
+    }
+  },
+);
+
+watch([digits, selectedSymbols, wordInput], () => {
+  if (props.error) {
+    emit('clearError');
+  }
+});
+
+function buildSubmission(): PuzzleSubmission {
+  if (props.puzzle.kind === 'code') {
+    return { kind: 'code', value: digits.value.join('') };
+  }
+  if (props.puzzle.kind === 'symbols') {
+    return { kind: 'symbols', value: selectedSymbols.value };
+  }
+  return { kind: 'word', value: wordInput.value.trim().toUpperCase() };
+}
+
+function handleVerify() {
+  emit('submit', buildSubmission());
+}
+</script>
+
+<template>
+  <BaseModal
+    :open="open"
+    eyebrow="Mecanismo de salida"
+    :title="modalTitle"
+    @close="emit('close')"
+  >
+    <PuzzleHint v-model:open="showHint" :hint="puzzle.hint" />
+
+    <CodeLockInput
+      v-if="puzzle.kind === 'code'"
+      v-model="digits"
+      :disabled="solved"
+    />
+
+    <SymbolsSequenceInput
+      v-else-if="puzzle.kind === 'symbols'"
+      v-model="selectedSymbols"
+      :max-length="puzzle.symbols.length"
+      :disabled="solved"
+    />
+
+    <WordCodeInput
+      v-else
+      v-model="wordInput"
+      :disabled="solved"
+      @submit="handleVerify"
+    />
+
+    <p v-if="error && !solved" class="text-center text-sm text-red-400">
+      El mecanismo no cede. Revisa la pista e inténtalo de nuevo.
+    </p>
+    <p v-if="solved" class="text-center text-sm font-medium text-emerald-400">
+      ¡Mecanismo desbloqueado! Ya puedes continuar.
+    </p>
+
+    <template #footer>
+      <ButtonComponent variant="secondary" @click="emit('close')">
+        {{ solved ? 'Cerrar' : 'Cancelar' }}
+      </ButtonComponent>
+      <ButtonComponent v-if="!solved" variant="primary" @click="handleVerify">
+        Comprobar
+      </ButtonComponent>
+    </template>
+  </BaseModal>
+</template>

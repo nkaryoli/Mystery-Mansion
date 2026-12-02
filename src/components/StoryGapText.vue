@@ -1,6 +1,5 @@
 <script lang="ts" setup>
-import type { GapStatus } from '@/composables/useEscapeGame';
-import type { GapErrors, GapKey, GapSelections } from '@/types/game';
+import type { GapErrors, GapKey, GapSelections, GapStatus } from '@/types/game';
 import { computed, onUnmounted, ref } from 'vue';
 
 interface Props {

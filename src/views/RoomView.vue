@@ -7,6 +7,7 @@ import { useEscapeGame } from '@/composables/useEscapeGame';
 import { useGameAudio } from '@/composables/useGameAudio';
 import router from '@/router';
 import { navigateWithinApp } from '@/router/navigation';
+import PuzzleModal from '@/components/PuzzleModal.vue';
 
 const {
   currentRoom,
@@ -16,12 +17,19 @@ const {
   confirmSelections,
   onDragStart,
   onDrop,
-  isPuzzleSolved,
+  areGapsSolved,
   clearSelections,
   selections,
   goToNextRoom,
   syncRoomAmbient,
   resetGame,
+  isLockSolved,
+  lockError,
+  canAdvance,
+  isPuzzleModalOpen,
+  closePuzzleModal,
+  clearLockError,
+  submitPuzzleAnswer,
 } = useEscapeGame();
 const { isReloadPaused, resumeAfterReload } = useGameAudio();
 
@@ -48,7 +56,7 @@ function goToHome() {
           <div
             class="animate-reveal-up mx-auto w-full space-y-6 rounded-xl border bg-surface/45 p-3 text-text shadow-xl backdrop-blur-sm transition-all duration-500 sm:p-6"
             :class="
-              isPuzzleSolved
+              areGapsSolved
                 ? 'border-valid/50 shadow-valid/20'
                 : 'border-text-muted/15 shadow-accent/15'
             "
@@ -85,8 +93,8 @@ function goToHome() {
         </ButtonComponent>
         <ButtonComponent
           variant="success"
-          :disabled="!isPuzzleSolved"
-          :class="{ 'animate-unlock-pulse': isPuzzleSolved }"
+          :disabled="!canAdvance"
+          :class="{ 'animate-unlock-pulse': canAdvance }"
           @click="goToNextRoom"
         >
           Siguiente
@@ -110,5 +118,14 @@ function goToHome() {
         </div>
       </div>
     </Transition>
+    <PuzzleModal
+      :open="isPuzzleModalOpen"
+      :puzzle="currentRoomData.puzzle"
+      :solved="isLockSolved"
+      :error="lockError"
+      @close="closePuzzleModal"
+      @clear-error="clearLockError"
+      @submit="submitPuzzleAnswer"
+    />
   </div>
 </template>
