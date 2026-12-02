@@ -37,6 +37,7 @@ const digits = ref<number[]>([0, 0, 0]);
 const selectedSymbols = ref<PuzzleSymbol[]>([]);
 const wordInput = ref('');
 const { goToNextRoom } = useEscapeGame();
+let isResettingSymbolsAfterError = false;
 
 const modalTitle = computed(() => PUZZLE_TITLES[props.puzzle.kind]);
 
@@ -57,10 +58,21 @@ watch(
   },
 );
 
+watch(
+  () => props.error,
+  (hasError) => {
+    if (hasError && props.puzzle.kind === 'symbols') {
+      isResettingSymbolsAfterError = true;
+      selectedSymbols.value = [];
+    }
+  },
+);
+
 watch([digits, selectedSymbols, wordInput], () => {
-  if (props.error) {
+  if (props.error && !isResettingSymbolsAfterError) {
     emit('clearError');
   }
+  isResettingSymbolsAfterError = false;
 });
 
 function buildSubmission(): PuzzleSubmission {
