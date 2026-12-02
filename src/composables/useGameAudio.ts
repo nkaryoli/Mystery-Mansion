@@ -9,6 +9,7 @@ const sfx = {
   success: new Audio('/sounds/success.mp3'),
   error: new Audio('/sounds/error.wav'),
   door: new Audio('/sounds/door.wav'),
+  doorClose: new Audio('/sounds/door-close.wav'),
 }
 
 const hasEnteredAtmosphere = ref(false);
