@@ -16,3 +16,233 @@
   --font-display: "Cinzel", "Cormorant Garamond", serif;
   --font-sans: "Inter", "Plus Jakarta Sans", sans-serif;
 }
+
+@layer base {
+  html,
+  body {
+    background-color: #0b0d12;
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes ambient-ken-burns {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-0.8%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes float-mote {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.8);
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(16px, -64px, 0) scale(1.1);
+  }
+}
+
+@keyframes gap-pop {
+  0% {
+    transform: scale(0.93);
+  }
+  55% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes gap-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes unlock-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(60, 163, 112, 0.35), 0 8px 22px -6px rgba(60, 163, 112, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(60, 163, 112, 0), 0 10px 26px -4px rgba(60, 163, 112, 0.55);
+  }
+}
+
+@keyframes candle-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.06);
+  }
+}
+
+.animate-ken-burns {
+  animation: ambient-ken-burns 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-reveal-up {
+  opacity: 0;
+  animation: reveal-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--stagger, 0) * 90ms);
+}
+
+.animate-gap-pop {
+  animation: gap-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-gap-shake {
+  animation: gap-shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.animate-unlock-pulse {
+  animation: unlock-pulse 2.2s ease-in-out infinite;
+}
+
+.animate-candle-breathe {
+  animation: candle-breathe 6s ease-in-out infinite;
+}
+
+.ambient-mote {
+  animation: float-mote var(--mote-duration, 10s) ease-in-out infinite;
+  animation-delay: var(--mote-delay, 0s);
+}
+
+/* Vue Transitions */
+.page-fade-enter-active {
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page-fade-leave-active {
+  transition: opacity 0.2s ease-in;
+}
+.page-fade-enter-from,
+.page-fade-leave-to {
+  opacity: 0;
+}
+
+.overlay-fade-enter-active {
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.overlay-fade-leave-active {
+  transition: opacity 0.3s ease-out;
+}
+.overlay-fade-enter-from,
+.overlay-fade-leave-to {
+  opacity: 0;
+}
+
+.room-switch-enter-active {
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.room-switch-leave-active {
+  transition: opacity 0.25s ease-in, transform 0.25s ease-in;
+}
+.room-switch-enter-from {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+.room-switch-leave-to {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+}
+
+.bg-crossfade-enter-active,
+.bg-crossfade-leave-active {
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bg-crossfade-enter-from,
+.bg-crossfade-leave-to {
+  opacity: 0;
+}
+
+.gap-text-enter-active {
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gap-text-leave-active {
+  transition: opacity 0.12s ease-in, transform 0.12s ease-in;
+}
+.gap-text-enter-from {
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+}
+.gap-text-leave-to {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-candle-breathe,
+  .animate-unlock-pulse,
+  .ambient-mote {
+    animation: none !important;
+  }
+
+  .animate-reveal-up {
+    opacity: 1;
+    animation: none !important;
+  }
+
+  .animate-gap-pop,
+  .animate-gap-shake {
+    animation-duration: 0.01ms !important;
+  }
+
+  .page-fade-enter-active,
+  .page-fade-leave-active,
+  .overlay-fade-enter-active,
+  .overlay-fade-leave-active,
+  .room-switch-enter-active,
+  .room-switch-leave-active,
+  .bg-crossfade-enter-active,
+  .bg-crossfade-leave-active,
+  .gap-text-enter-active,
+  .gap-text-leave-active {
+    transition-duration: 0.01ms !important;
+  }
+}
