@@ -22,15 +22,15 @@ const props = withDefaults(defineProps<Props>(), {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-bg border border-accent hover:brightness-110 shadow-md shadow-accent/20',
+    'bg-accent text-bg border border-accent hover:brightness-110 shadow-md shadow-accent/20 hover:shadow-lg hover:shadow-accent/30',
   secondary:
-    'bg-surface-high text-text border border-text-muted/30 hover:border-accent/60 hover:text-accent',
+    'bg-surface-high text-text border border-text-muted/30 hover:border-accent/60 hover:text-accent hover:shadow-md hover:shadow-accent/10',
   danger:
     'bg-error/15 text-error border border-error/50 hover:bg-error hover:text-text',
   success:
-    'bg-valid text-bg border border-valid hover:brightness-110',
+    'bg-valid text-bg border border-valid hover:brightness-110 shadow-md shadow-valid/20',
   ghost:
-    'bg-transparent text-text-muted border border-transparent hover:text-text hover:bg-superficie-high/60',
+    'bg-transparent text-text-muted border border-transparent hover:text-text hover:bg-surface-high/60',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -40,9 +40,10 @@ const sizeClasses: Record<ButtonSize, string> = {
 };
 
 const buttonClasses = computed(() => [
-  'inline-flex items-center justify-center gap-2 font-display font-semibold uppercase transition-all duration-200 cursor-pointer select-none',
+  'inline-flex items-center justify-center gap-2 font-display font-semibold uppercase transition-all duration-200 ease-out cursor-pointer select-none',
+  'hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]',
   'focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/70',
-  'disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none',
+  'disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:hover:translate-y-0',
   variantClasses[props.variant],
   sizeClasses[props.size],
   props.fullWidth ? 'w-full' : '',
