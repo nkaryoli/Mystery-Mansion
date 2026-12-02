@@ -5,11 +5,12 @@ export type RoomNumber = 1 | 2 | 3
 export type Room2Route = 'stealth' | 'risk'
 export type EndingKey = 'clean' | 'narrow' | 'edge'
 
-export type SymbolId = 'moon' | 'key' | 'raven' | 'skull'
+export type PuzzleSymbol = 'moon' | 'key' | 'raven' | 'skull'
 
 export type GapOptions = Record<GapKey, readonly string[]>
 export type GapSelections = Record<GapKey, string | null>
 export type GapErrors = Record<GapKey, boolean>
+export type SolutionMap = Record<GapKey, number>
 
 export interface DragItemPayload {
   text: string
@@ -32,7 +33,7 @@ export interface Room2Data {
   stealthText: string
   riskText: string
   clue: string
-  puzzleSolution: readonly SymbolId[]
+  puzzleSolution: readonly PuzzleSymbol[]
   options: GapOptions
 }
 
@@ -67,3 +68,15 @@ export interface EscapeGameState {
   isPuzzleSolved: boolean
   selectedEnding: EndingKey | null
 }
+
+export type GapStatus = 'idle' | 'correct' | 'partial' | 'error';
+
+export type RoomPuzzleConfig =
+  | { kind: 'code'; code: string; hint: string }
+  | { kind: 'symbols'; symbols: readonly PuzzleSymbol[]; hint: string }
+  | { kind: 'word'; word: string; hint: string };
+
+export type PuzzleSubmission =
+  | { kind: 'code'; value: string }
+  | { kind: 'symbols'; value: readonly PuzzleSymbol[] }
+  | { kind: 'word'; value: string };
