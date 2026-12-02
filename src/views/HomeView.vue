@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import AmbientBackdrop from '@/components/AmbientBackdrop.vue';
 import WelcomeComponent from '@/components/home/WelcomeComponent.vue';
@@ -10,6 +11,7 @@ import { navigateWithinApp } from '@/router/navigation';
 const router: ReturnType<typeof useRouter> = useRouter();
 const { hasEnteredAtmosphere, markAtmosphereEntered, setAmbientTrack, playSfx } = useGameAudio();
 const { resetGame } = useEscapeGame();
+const isWelcomeVisible = ref(hasEnteredAtmosphere.value);
 
 const HOME_TRACK = '/sounds/home.wav';
 const HOME_IMAGE = '/src/assets/images/home.jpg';
@@ -17,6 +19,10 @@ const HOME_IMAGE = '/src/assets/images/home.jpg';
 function enterAtmosphere() {
   markAtmosphereEntered();
   setAmbientTrack(HOME_TRACK, 0.25);
+}
+
+function showWelcomeAfterOverlay() {
+  isWelcomeVisible.value = true;
 }
 
 const handleStart = (): void => {
@@ -33,7 +39,7 @@ const handleStart = (): void => {
 </script>
 <template>
   <div class="relative min-h-screen w-full overflow-hidden">
-    <Transition name="overlay-fade">
+    <Transition name="overlay-fade" @after-leave="showWelcomeAfterOverlay">
       <div
         v-if="!hasEnteredAtmosphere"
         class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-[#0b0d12]/95 px-6 text-center text-text backdrop-blur-xs"
@@ -54,7 +60,7 @@ const handleStart = (): void => {
 
     <section class="relative flex min-h-screen w-full flex-col items-center justify-center p-4">
       <AmbientBackdrop :image="HOME_IMAGE" />
-      <div class="relative z-10 w-full">
+      <div v-if="isWelcomeVisible" class="relative z-10 w-full">
         <WelcomeComponent @start="handleStart" />
       </div>
     </section>

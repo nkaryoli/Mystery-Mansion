@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { onUnmounted } from 'vue';
 import AmbientBackdrop from '@/components/AmbientBackdrop.vue';
 import ButtonComponent from '@/components/ButtonComponent.vue';
 import OptionBank from '@/components/OptionBank.vue';
@@ -11,6 +12,7 @@ import PuzzleModal from '@/components/PuzzleModal.vue';
 
 const {
   currentRoom,
+  isRoomTransitioning,
   currentRoomData,
   gapErrors,
   gapStatuses,
@@ -28,6 +30,7 @@ const {
   closePuzzleModal,
   clearLockError,
   submitPuzzleAnswer,
+  completeRoomTransition,
 } = useEscapeGame();
 const { isReloadPaused, resumeAfterReload } = useGameAudio();
 
@@ -39,13 +42,18 @@ function goToHome() {
   resetGame();
   void navigateWithinApp(() => router.push('/'));
 }
+
+onUnmounted(() => {
+  clearSelections();
+  completeRoomTransition();
+});
 </script>
 <template>
   <div class="relative min-h-screen w-full overflow-hidden">
     <section class="relative flex min-h-screen w-full flex-col items-center justify-center gap-6 p-6 pb-20 pt-20">
-      <AmbientBackdrop :image="currentRoomData.image" />
+      <AmbientBackdrop :key="currentRoom" :image="currentRoomData.image" />
 
-      <Transition name="room-switch" mode="out-in">
+      <Transition name="room-switch" mode="out-in" @after-leave="completeRoomTransition">
         <div :key="currentRoom" class="relative z-10 flex w-full max-w-4xl flex-col items-center gap-6">
           <h1 class="animate-reveal-up text-center font-display text-4xl font-bold text-accent" style="--stagger: 0">
             {{ currentRoomData.title }}
@@ -86,7 +94,7 @@ function goToHome() {
       </div>
 
     </section>
-    
+
     <Transition name="overlay-fade">
       <div
         v-if="isReloadPaused"
@@ -108,6 +116,13 @@ function goToHome() {
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-arrow-left preview-icon"><path d="M12.343 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .709-1.527l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10.001v2.354"/><path d="m18 15-3 3"/><path d="M21 18h-6l3 3"/><path d="M9 21v-8a1 1 0 0 1 1-.999h4a1 1 0 0 1 .857.485"/></svg>
       </ButtonComponent>
     </div>
+    <Transition name="curtain-fade">
+      <div
+        v-if="isRoomTransitioning"
+        aria-hidden="true"
+        class="fixed inset-0 z-40 bg-[#0b0d12]"
+      />
+    </Transition>
     <PuzzleModal
       :open="isPuzzleModalOpen"
       :puzzle="currentRoomData.puzzle"

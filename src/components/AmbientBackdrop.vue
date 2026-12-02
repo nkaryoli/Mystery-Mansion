@@ -17,7 +17,7 @@ const motes = [
 
 <template>
   <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#0b0d12] select-none">
-    <Transition name="bg-crossfade">
+    <Transition name="bg-crossfade" appear>
       <div
         :key="image"
         class="animate-ken-burns absolute inset-0 bg-cover bg-center"

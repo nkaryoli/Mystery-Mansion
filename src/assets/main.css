@@ -167,16 +167,29 @@
   transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .overlay-fade-leave-active {
-  transition: opacity 0.3s ease-out;
+  transition: opacity 0.26s ease-out;
 }
 .overlay-fade-enter-from,
 .overlay-fade-leave-to {
   opacity: 0;
 }
 
+.curtain-fade-enter-active {
+  transition: none;
+}
+.curtain-fade-leave-active {
+  transition:  opacity 0.65s ease-in-out;
+}
+.curtain-fade-enter-from {
+  opacity: 1;
+}
+.curtain-fade-leave-to {
+  opacity: 0;
+}
+
 .room-switch-enter-active {
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .room-switch-leave-active {
   transition: opacity 0.25s ease-in, transform 0.25s ease-in;
@@ -192,7 +205,7 @@
 
 .bg-crossfade-enter-active,
 .bg-crossfade-leave-active {
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.65s ease-in-out;
 }
 .bg-crossfade-enter-from,
 .bg-crossfade-leave-to {
@@ -225,6 +238,7 @@
 
   .animate-reveal-up {
     opacity: 1;
+    animation-delay: calc(var(--stagger, 0) * 90ms);
     animation: none !important;
   }
 
@@ -237,6 +251,7 @@
   .page-fade-leave-active,
   .overlay-fade-enter-active,
   .overlay-fade-leave-active,
+  .curtain-fade-leave-active,
   .room-switch-enter-active,
   .room-switch-leave-active,
   .bg-crossfade-enter-active,

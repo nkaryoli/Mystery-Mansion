@@ -36,6 +36,7 @@ function loadSavedState() {
 const saved = loadSavedState();
 
 const currentRoom = ref<RoomNumber>(saved?.currentRoom ?? 1);
+const isRoomTransitioning = ref(false);
 const room2Route = ref<Room2Route>(saved?.room2Route ?? 'stealth');
 const selectedEnding = ref<EndingKey | null>(saved?.selectedEnding ?? null);
 let pendingModalTimer: ReturnType<typeof setTimeout> | null = null;
@@ -212,6 +213,9 @@ export function useEscapeGame() {
   }
 
   function goToNextRoom() {
+    if (isRoomTransitioning.value) return;
+
+    isRoomTransitioning.value = true;
     clearSelections();
     clearReloadPause();
 
@@ -234,14 +238,20 @@ export function useEscapeGame() {
   function resetGame() {
     sessionStorage.removeItem(STORAGE_KEY);
     currentRoom.value = 1;
+    isRoomTransitioning.value = false;
     room2Route.value = 'stealth';
     selectedEnding.value = null;
     clearSelections();
     setAmbientTrack('/sounds/home.wav');
   }
 
+  function completeRoomTransition() {
+    isRoomTransitioning.value = false;
+  }
+
   return {
     currentRoom,
+    isRoomTransitioning,
     room2Route,
     selectedEnding,
     currentRoomData,
@@ -264,6 +274,7 @@ export function useEscapeGame() {
     clearLockError: roomPuzzle.clearLockError,
     submitPuzzleAnswer,
     goToNextRoom,
+    completeRoomTransition,
     resetGame,
     onDragStart: storyGaps.onDragStart,
     onDrop,
