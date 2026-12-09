@@ -1,7 +1,15 @@
+import basementImage from '@/assets/images/basement1.jpg';
+import cleanEndingImage from '@/assets/images/clean-ending.jpg';
+import edgeEndingImage from '@/assets/images/edge-ending.jpg';
+import lobbyImage from '@/assets/images/lobby1.jpg';
+import narrowEndingImage from '@/assets/images/narrow-ending.jpg';
+import riskStudyImage from '@/assets/images/risk-study1.jpg';
+import stealthStudyImage from '@/assets/images/stealth-study1.jpg';
+
 export const STORY = {
   room1: {
     title: 'El vestíbulo en penumbra',
-    image: '/src/assets/images/lobby1.jpg',
+    image: lobbyImage,
     clue: 'El reloj marca 09:42. Lee las horas al revés.',
     puzzleCode: '249',
     baseText:
@@ -20,7 +28,7 @@ export const STORY = {
   room2: {
     stealth: {
       title: 'El estudio del anticuario',
-      image: '/src/assets/images/stealth-study1.jpg',
+      image: stealthStudyImage,
       text: 'Avanzas en silencio pegado a la pared sin despertar a nadie. Al entrar al estudio, la luz de tu linterna roza [g1] sobre el escritorio, mientras en la pared cuelga [g2]. Para abrir el cajón oculto necesitas [g3] sin hacer ruido.',
       clue: 'Primero la noche, luego lo que abre, después el ave del tejado y al final lo que queda.',
       puzzleSolution: ['moon', 'key', 'raven', 'skull'],
@@ -37,7 +45,7 @@ export const STORY = {
     },
     risk: {
       title: 'La galería de retratos',
-      image: '/src/assets/images/risk-study1.jpg',
+      image: riskStudyImage,
       text: 'Cruzas el pasillo con el pulso acelerado y un chirrido delata tus pasos. La puerta principal queda bloqueada, así que te desvías hacia una galería alargada: sobre una consola descansa [g1], frente a ti cuelga [g2] y junto al paso secreto distingues [g3] antes de que se oigan pasos arriba.',
       clue: 'La cera fría no ilumina, la mirada rota señala el cuadro y el mecanismo se esconde detrás de la madera.',
       puzzleSolution: ['moon', 'key', 'raven', 'skull'],
@@ -60,7 +68,7 @@ export const STORY = {
 
   room3: {
     title: 'El sótano y la salida',
-    image: '/src/assets/images/basement1.jpg',
+    image: basementImage,
     clue: 'No es correr, es lo que haces cuando logras escapar.',
     puzzleCode: 'HUIDA',
     baseText:
@@ -80,17 +88,17 @@ export const STORY = {
   endings: {
     clean: {
       title: 'Final 1: Huida limpia',
-      image: '/src/assets/images/clean-ending.jpg',
+      image: cleanEndingImage,
       text: 'Introduces HUIDA, haces palanca en el cerrojo y la puerta cede sin apenas ruido. Sales corriendo a la noche lluviosa y miras atrás por última vez: la mansión queda en silencio y estás a salvo.',
     },
     narrow: {
       title: 'Final 2: Huida por los pelos',
-      image: '/src/assets/images/narrow-ending.jpg',
+      image: narrowEndingImage,
       text: 'Tecleas HUIDA a toda prisa y te cuelas por la rejilla justo cuando el cerrojo empieza a echarse. Sales raspado y empapado al exterior, pero libre antes de que la trampa se cierre.',
     },
     edge: {
       title: 'Final 3: Huida al límite',
-      image: '/src/assets/images/edge-ending.jpg',
+      image: edgeEndingImage,
       text: 'El código HUIDA desbloquea el mecanismo en el último segundo. Forcejeas con lo que tienes a mano, el cerrojo salta con un golpe seco y logras salir a la calle con el corazón a mil mientras la puerta se cierra tras de ti.',
     },
   },

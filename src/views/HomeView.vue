@@ -7,6 +7,7 @@ import { useGameAudio } from '@/composables/useGameAudio';
 import ButtonComponent from '@/components/ButtonComponent.vue';
 import { useEscapeGame } from '@/composables/useEscapeGame';
 import { navigateWithinApp } from '@/router/navigation';
+import homeImage from '@/assets/images/home.jpg';
 
 const router: ReturnType<typeof useRouter> = useRouter();
 const { hasEnteredAtmosphere, markAtmosphereEntered, setAmbientTrack, playSfx } = useGameAudio();
@@ -14,7 +15,7 @@ const { resetGame } = useEscapeGame();
 const isWelcomeVisible = ref(hasEnteredAtmosphere.value);
 
 const HOME_TRACK = '/sounds/home.wav';
-const HOME_IMAGE = '/src/assets/images/home.jpg';
+const HOME_IMAGE = homeImage;
 
 function enterAtmosphere() {
   markAtmosphereEntered();
