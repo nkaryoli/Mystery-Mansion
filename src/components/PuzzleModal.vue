@@ -32,7 +32,6 @@ const emit = defineEmits<{
   clearError: [];
 }>();
 
-const showHint = ref(false);
 const digits = ref<number[]>([0, 0, 0]);
 const selectedSymbols = ref<PuzzleSymbol[]>([]);
 const wordInput = ref('');
@@ -42,7 +41,6 @@ let isResettingSymbolsAfterError = false;
 const modalTitle = computed(() => PUZZLE_TITLES[props.puzzle.kind]);
 
 function resetLocalInputs() {
-  showHint.value = false;
   digits.value = [0, 0, 0];
   selectedSymbols.value = [];
   wordInput.value = '';
@@ -96,28 +94,29 @@ function handleVerify() {
     eyebrow="Mecanismo de salida"
     :title="modalTitle"
   >
-    <PuzzleHint v-model:open="showHint" :hint="puzzle.hint" />
-
+  <div class="flex justify-between gap-9">
+    
     <CodeLockInput
-      v-if="puzzle.kind === 'code'"
-      v-model="digits"
-      :disabled="solved"
+    v-if="puzzle.kind === 'code'"
+    v-model="digits"
+    :disabled="solved"
     />
-
+    
     <SymbolsSequenceInput
-      v-else-if="puzzle.kind === 'symbols'"
-      v-model="selectedSymbols"
-      :max-length="puzzle.symbols.length"
-      :disabled="solved"
+    v-else-if="puzzle.kind === 'symbols'"
+    v-model="selectedSymbols"
+    :max-length="puzzle.symbols.length"
+    :disabled="solved"
     />
-
+    
     <WordCodeInput
-      v-else
-      v-model="wordInput"
-      :disabled="solved"
-      @submit="handleVerify"
+    v-else
+    v-model="wordInput"
+    :disabled="solved"
+    @submit="handleVerify"
     />
-
+    <PuzzleHint :hint="puzzle.hint" />
+</div>
     <p v-if="error && !solved" class="text-center text-sm text-red-400">
       El mecanismo no cede. Revisa la pista e inténtalo de nuevo.
     </p>
