@@ -10,10 +10,10 @@ export const STORY = {
   room1: {
     title: 'El vestíbulo en penumbra',
     image: lobbyImage,
+    puzzleText: 'La cerradura del vestíbulo tiene tres ruedas. Usa las flechas para ajustar cada cifra y pulsa “Comprobar” cuando tengas la combinación.',
     clue: 'El reloj marca 09:42. Lee las horas al revés.',
     puzzleCode: '249',
-    baseText:
-      'La puerta de la mansión Blackwood se cierra de golpe a tu espalda. En la oscuridad apenas distingues [g1] para alumbrarte, mientras sobre la mesilla brilla [g2]. De pronto, oyes un rasguño leve tras [g3] y el aire se vuelve helado.',
+    baseText: 'La puerta de la mansión Blackwood se cierra de golpe a tu espalda. En la oscuridad apenas distingues [g1] para alumbrarte, mientras sobre la mesilla brilla [g2]. De pronto, oyes un rasguño leve tras [g3] y el aire se vuelve helado.',
     options: {
       g1: ['una linterna parpadeante', 'una vela a medio derretir', 'la luz azul del móvil'],
       g2: ['una llave de latón', 'una nota escrita con tinta roja', 'un reloj de bolsillo parado'],
@@ -30,6 +30,7 @@ export const STORY = {
       title: 'El estudio del anticuario',
       image: stealthStudyImage,
       text: 'Avanzas en silencio pegado a la pared sin despertar a nadie. Al entrar al estudio, la luz de tu linterna roza [g1] sobre el escritorio, mientras en la pared cuelga [g2]. Para abrir el cajón oculto necesitas [g3] sin hacer ruido.',
+      puzzleText: 'El cajón oculto no cede. Coloca los cuatro símbolos en el orden que sugiere la pista. Puedes tocar un símbolo de la secuencia para quitarlo.',
       clue: 'Primero la noche, luego lo que abre, después el ave del tejado y al final lo que queda.',
       puzzleSolution: ['moon', 'key', 'raven', 'skull'],
       options: {
@@ -47,6 +48,7 @@ export const STORY = {
       title: 'La galería de retratos',
       image: riskStudyImage,
       text: 'Cruzas el pasillo con el pulso acelerado y un chirrido delata tus pasos. La puerta principal queda bloqueada, así que te desvías hacia una galería alargada: sobre una consola descansa [g1], frente a ti cuelga [g2] y junto al paso secreto distingues [g3] antes de que se oigan pasos arriba.',
+      puzzleText: 'El cajón oculto no cede. Coloca los cuatro símbolos en el orden que sugiere la pista. Puedes tocar un símbolo de la secuencia para quitarlo.',
       clue: 'Primero el ave negra que delata tus pasos, luego los restos mortales tras el retrato, después el astro de la noche y al final lo que abre el paso secreto.',
       puzzleSolution: ['raven', 'skull', 'moon', 'key'],
       options: {
@@ -69,10 +71,10 @@ export const STORY = {
   room3: {
     title: 'El sótano y la salida',
     image: basementImage,
+    puzzleText: 'El cerrojo final acepta una palabra. Resuelve la pista, escríbela en el panel y pulsa “Comprobar”.',
     clue: 'No es correr, es lo que haces cuando logras escapar.',
     puzzleCode: 'HUIDA',
-    baseText:
-      'Bajas al sótano y ves el cerrojo final de la mansión. A tu izquierda asoma [g1], en el suelo yace [g2] y sobre el panel metálico destaca [g3]. Es tu última oportunidad para salir antes de que el edificio quede sellado.',
+    baseText: 'Bajas al sótano y ves el cerrojo final de la mansión. A tu izquierda asoma [g1], en el suelo yace [g2] y sobre el panel metálico destaca [g3]. Es tu última oportunidad para salir antes de que el edificio quede sellado.',
     options: {
       g1: ['una rejilla de ventilación floja', 'una tubería goteando', 'un saco de carbón'],
       g2: ['una palanca oxidada', 'una cuerda anudada', 'un frasco de aceite'],

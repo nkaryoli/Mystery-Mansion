@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import ButtonComponent from '@/components/ButtonComponent.vue';
 interface Props {
   disabled?: boolean;
 }
@@ -23,29 +24,30 @@ function stepDigit(index: number, delta: number) {
     <div
       v-for="(digit, idx) in digits"
       :key="idx"
-      class="flex flex-col items-center gap-2 rounded-xl border border-text-muted/20 bg-black/35 px-4 py-3"
+      class="w-20 overflow-hidden flex flex-col items-center gap-2 rounded-xl border border-text-muted/20 bg-black/35"
     >
-      <button
-        type="button"
+      <ButtonComponent
+        variant="secondary"
         :disabled="disabled"
         :aria-label="`Subir dígito ${idx + 1}`"
-        class="cursor-pointer rounded px-2 py-0.5 text-sm text-text-muted transition hover:bg-white/10 hover:text-text disabled:cursor-not-allowed disabled:opacity-40"
+         class="w-full hover:translate-y-0 rounded-b-none rounded-xl"
         @click="stepDigit(idx, 1)"
       >
         ▲
-      </button>
-      <span class="font-mono text-3xl font-bold text-accent">
+      </ButtonComponent>
+      <span class="font-mono text-3xl font-bold text-accent py-2">
         {{ digit }}
       </span>
-      <button
-        type="button"
+      <ButtonComponent
+        variant="secondary"
         :disabled="disabled"
         :aria-label="`Bajar dígito ${idx + 1}`"
-        class="cursor-pointer rounded px-2 py-0.5 text-sm text-text-muted transition hover:bg-white/10 hover:text-text disabled:cursor-not-allowed disabled:opacity-40"
+        class="w-full hover:translate-y-0 rounded-t-none rounded-xl"
+
         @click="stepDigit(idx, -1)"
       >
         ▼
-      </button>
+      </ButtonComponent>
     </div>
   </div>
 </template>

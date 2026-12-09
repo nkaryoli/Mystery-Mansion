@@ -94,29 +94,32 @@ function handleVerify() {
     eyebrow="Mecanismo de salida"
     :title="modalTitle"
   >
-  <div class="flex justify-between gap-9">
-    
-    <CodeLockInput
-    v-if="puzzle.kind === 'code'"
-    v-model="digits"
-    :disabled="solved"
-    />
-    
-    <SymbolsSequenceInput
-    v-else-if="puzzle.kind === 'symbols'"
-    v-model="selectedSymbols"
-    :max-length="puzzle.symbols.length"
-    :disabled="solved"
-    />
-    
-    <WordCodeInput
-    v-else
-    v-model="wordInput"
-    :disabled="solved"
-    @submit="handleVerify"
-    />
-    <PuzzleHint :hint="puzzle.hint" />
-</div>
+    <p class="text-md leading-relaxed text-text/85">
+      {{ puzzle.puzzleText }}
+    </p>
+
+    <div class="flex justify-between gap-9">
+      <CodeLockInput
+        v-if="puzzle.kind === 'code'"
+        v-model="digits"
+        :disabled="solved"
+      />
+
+      <SymbolsSequenceInput
+        v-else-if="puzzle.kind === 'symbols'"
+        v-model="selectedSymbols"
+        :max-length="puzzle.symbols.length"
+        :disabled="solved"
+      />
+
+      <WordCodeInput
+        v-else
+        v-model="wordInput"
+        :disabled="solved"
+        @submit="handleVerify"
+      />
+      <PuzzleHint :hint="puzzle.hint" />
+    </div>
     <p v-if="error && !solved" class="text-center text-sm text-red-400">
       El mecanismo no cede. Revisa la pista e inténtalo de nuevo.
     </p>
@@ -129,13 +132,13 @@ function handleVerify() {
         Comprobar
       </ButtonComponent>
       <ButtonComponent
-          variant="success"
-          :disabled="!solved"
-          :class="{ 'animate-unlock-pulse': solved }"
-          @click="goToNextRoom"
-        >
-          Siguiente
-        </ButtonComponent>
+        variant="success"
+        :disabled="!solved"
+        :class="{ 'animate-unlock-pulse': solved }"
+        @click="goToNextRoom"
+      >
+        Siguiente
+      </ButtonComponent>
     </template>
   </BaseModal>
 </template>

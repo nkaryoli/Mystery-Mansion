@@ -62,6 +62,7 @@ export function useEscapeGame() {
     if (currentRoom.value === 1) {
       return {
         kind: 'code',
+        puzzleText: STORY.room1.puzzleText,
         code: STORY.room1.puzzleCode,
         hint: STORY.room1.clue,
       };
@@ -69,12 +70,14 @@ export function useEscapeGame() {
     if (currentRoom.value === 2) {
       return {
         kind: 'symbols',
+        puzzleText: activeRoom2.value.puzzleText,
         symbols: activeRoom2.value.puzzleSolution as readonly PuzzleSymbol[],
         hint: activeRoom2.value.clue,
       };
     }
     return {
       kind: 'word',
+      puzzleText: STORY.room3.puzzleText,
       word: STORY.room3.puzzleCode,
       hint: STORY.room3.clue,
     };

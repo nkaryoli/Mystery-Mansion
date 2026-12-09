@@ -22,7 +22,7 @@ withDefaults(defineProps<Props>(), {
       class="fixed inset-0 z-50 flex items-center justify-center bg-[#090b10]/90 p-4 backdrop-blur-xs"
     >
       <div
-        class="animate-reveal-up relative w-full max-w-xl space-y-6 rounded-2xl border-16 border-double border-accent/35 bg-surface/95 p-9 text-text shadow-2xl"
+        class="animate-reveal-up relative w-full max-w-3xl space-y-6 rounded-2xl border-16 border-double border-accent/35 bg-surface/95 p-9 text-text shadow-2xl"
       >
         <header class="flex items-start justify-between gap-4">
           <slot name="header">

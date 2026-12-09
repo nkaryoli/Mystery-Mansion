@@ -72,9 +72,9 @@ export interface EscapeGameState {
 export type GapStatus = 'idle' | 'correct' | 'partial' | 'error';
 
 export type RoomPuzzleConfig =
-  | { kind: 'code'; code: string; hint: string }
-  | { kind: 'symbols'; symbols: readonly PuzzleSymbol[]; hint: string }
-  | { kind: 'word'; word: string; hint: string };
+  | { kind: 'code'; puzzleText: string; code: string; hint: string }
+  | { kind: 'symbols'; puzzleText: string; symbols: readonly PuzzleSymbol[]; hint: string }
+  | { kind: 'word'; puzzleText: string; word: string; hint: string };
 
 export type PuzzleSubmission =
   | { kind: 'code'; value: string }
