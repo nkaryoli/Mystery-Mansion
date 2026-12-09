@@ -47,8 +47,8 @@ export const STORY = {
       title: 'La galería de retratos',
       image: riskStudyImage,
       text: 'Cruzas el pasillo con el pulso acelerado y un chirrido delata tus pasos. La puerta principal queda bloqueada, así que te desvías hacia una galería alargada: sobre una consola descansa [g1], frente a ti cuelga [g2] y junto al paso secreto distingues [g3] antes de que se oigan pasos arriba.',
-      clue: 'La cera fría no ilumina, la mirada rota señala el cuadro y el mecanismo se esconde detrás de la madera.',
-      puzzleSolution: ['moon', 'key', 'raven', 'skull'],
+      clue: 'Primero el ave negra que delata tus pasos, luego los restos mortales tras el retrato, después el astro de la noche y al final lo que abre el paso secreto.',
+      puzzleSolution: ['raven', 'skull', 'moon', 'key'],
       options: {
         g1: ['un candelabro apagado', 'una caja de música abierta', 'un busto de mármol agrietado'],
         g2: [
