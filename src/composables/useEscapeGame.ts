@@ -242,6 +242,7 @@ export function useEscapeGame() {
     room2Route.value = 'stealth';
     selectedEnding.value = null;
     clearSelections();
+    clearReloadPause();
     setAmbientTrack('/sounds/home.wav');
   }
 

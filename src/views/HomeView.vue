@@ -10,7 +10,7 @@ import { navigateWithinApp } from '@/router/navigation';
 import homeImage from '@/assets/images/home.jpg';
 
 const router: ReturnType<typeof useRouter> = useRouter();
-const { hasEnteredAtmosphere, markAtmosphereEntered, setAmbientTrack, playSfx } = useGameAudio();
+const { hasEnteredAtmosphere, markAtmosphereEntered, setAmbientTrack, playSfx, clearReloadPause } = useGameAudio();
 const { resetGame } = useEscapeGame();
 const isWelcomeVisible = ref(hasEnteredAtmosphere.value);
 
@@ -18,6 +18,7 @@ const HOME_TRACK = '/sounds/home.wav';
 const HOME_IMAGE = homeImage;
 
 function enterAtmosphere() {
+  clearReloadPause();
   markAtmosphereEntered();
   setAmbientTrack(HOME_TRACK, 0.25);
 }
