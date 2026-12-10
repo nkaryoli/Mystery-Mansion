@@ -28,6 +28,7 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{
+  close: [];
   submit: [submission: PuzzleSubmission];
   clearError: [];
 }>();
@@ -93,12 +94,13 @@ function handleVerify() {
     :open="open"
     eyebrow="Mecanismo de salida"
     :title="modalTitle"
+    @close="emit('close')"
   >
     <p class="text-md leading-relaxed text-text/85">
       {{ puzzle.puzzleText }}
     </p>
 
-    <div class="flex justify-between gap-9">
+    <div class="flex flex-col md:flex-row justify-between gap-3 md:gap-9">
       <CodeLockInput
         v-if="puzzle.kind === 'code'"
         v-model="digits"
