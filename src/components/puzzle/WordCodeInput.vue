@@ -21,8 +21,8 @@ const word = defineModel<string>({ default: '' });
 </script>
 
 <template>
-  <div class="space-y-2">
-    <label class="block text-xs uppercase tracking-wider text-text-muted">
+  <div class="w-full space-y-3">
+    <label class="block text-sm uppercase tracking-wider text-text-muted">
       {{ label }}
     </label>
     <input
@@ -31,7 +31,7 @@ const word = defineModel<string>({ default: '' });
       :maxlength="maxLength"
       :disabled="disabled"
       :placeholder="placeholder"
-      class="w-full rounded-xl border border-text-muted/25 bg-black/45 px-4 py-3 text-center font-mono text-xl uppercase tracking-[0.25em] text-text placeholder:text-text-muted/40 focus:border-accent focus:outline-none disabled:opacity-60"
+      class="w-full rounded-lg border border-accent/15 bg-bg px-4 py-3 text-center font-mono text-xl uppercase tracking-[0.15em] text-text placeholder:text-text-muted/40 focus:border-accent focus:outline-none disabled:opacity-60"
       @keydown.enter.prevent="emit('submit')"
     />
   </div>

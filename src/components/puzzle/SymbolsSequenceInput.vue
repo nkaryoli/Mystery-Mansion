@@ -8,10 +8,10 @@ interface SymbolOption {
 }
 
 const AVAILABLE_SYMBOLS: readonly SymbolOption[] = [
-  { id: 'moon', label: 'Luna' },
   { id: 'key', label: 'Llave' },
-  { id: 'raven', label: 'Cuervo' },
+  { id: 'moon', label: 'Luna' },
   { id: 'skull', label: 'Calavera' },
+  { id: 'raven', label: 'Cuervo' },
 ];
 
 interface Props {
