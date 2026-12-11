@@ -3,7 +3,7 @@
 
 <template>
   <section class="w-full min-h-[70vh] flex flex-col items-center gap-9">
-    <p class="animate-reveal-up text-center text-xl font-bold uppercase tracking-[0.25em] text-accent"
+    <p class="text-shadow animate-reveal-up text-center text-2xl font-display font-bold uppercase tracking-[0.25em] text-accent"
       style="--stagger: 1">
       Prólogo · La llegada
     </p>

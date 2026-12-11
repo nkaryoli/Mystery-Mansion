@@ -103,16 +103,17 @@ onUnmounted(() => {
         </div>
       </Transition>
 
-      <div class="absolute bottom-3 z-20 flex w-full max-w-4xl justify-center gap-6 p-3">
-        <ButtonComponent variant="secondary" @click="clearSelections">
-          Limpiar
-        </ButtonComponent>
-        <ButtonComponent variant="primary" @click="confirmSelections">
-          Confirmar
-        </ButtonComponent>
-      </div>
-
+      
     </section>
+    
+    <div class="absolute bottom-3 z-20 flex w-full justify-between gap-6 p-3">
+      <ButtonComponent variant="secondary" @click="clearSelections">
+        Limpiar
+      </ButtonComponent>
+      <ButtonComponent variant="primary" @click="confirmSelections">
+        Confirmar
+      </ButtonComponent>
+    </div>
 
     <Transition name="overlay-fade">
       <div

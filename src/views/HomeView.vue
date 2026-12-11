@@ -101,20 +101,17 @@ const handleStart = (): void => {
     <section class="relative flex min-h-screen w-full flex-col items-center justify-between p-4 pt-16">
       <AmbientBackdrop :image="currentBackground" />
       <header class="animate-reveal-up mb-6 border-b-2 border-text-muted/55 pb-5 text-center" style="--stagger: 1">
-        <p class="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+        <p class="mb-2 text-lg font-bold uppercase tracking-[0.25em] text-accent">
           Escape Room Interactivo
         </p>
-        <h1 class="font-display text-3xl font-bold tracking-wide text-text sm:text-6xl">
+        <h1 class="text-shadow font-display text-3xl font-bold tracking-wide text-text sm:text-6xl">
           Mansión Blackwood
         </h1>
       </header>
       <div v-if="isIntroVisible" class="relative z-10 flex w-full max-w-5xl flex-col items-center">
-        <div v-if="currentStep < 3" class="mb-3 flex w-full items-center justify-between px-1">
-          <span class="text-xs font-medium uppercase tracking-[0.2em] text-text">
-            Prólogo · {{ currentStep }} / 3
-          </span>
+        <div v-if="currentStep < 3" class="mb-3 flex w-full items-center justify-end">
           <button type="button"
-            class="text-xs font-medium uppercase tracking-wider text-text transition hover:text-accent hover:cursor-pointer"
+            class="text-shadow font-medium uppercase tracking-wider text-text transition hover:text-accent hover:cursor-pointer"
             @click="skipIntro">
             Saltar intro →
           </button>
@@ -143,3 +140,9 @@ const handleStart = (): void => {
     </section>
   </div>
 </template>
+
+<style>
+.text-shadow {
+  text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.4);
+}
+</style>
