@@ -31,6 +31,7 @@ const {
   clearLockError,
   submitPuzzleAnswer,
   completeRoomTransition,
+  gapsConfirmed,
 } = useEscapeGame();
 const { isReloadPaused, resumeAfterReload } = useGameAudio();
 
@@ -75,6 +76,24 @@ onUnmounted(() => {
               :gap-statuses="gapStatuses"
               @drop-gap="onDrop"
             />
+          </div>
+          <div
+            v-if="gapsConfirmed"
+            class="animate-reveal-up w-full flex flex-wrap items-center justify-between gap-x-5 gap-y-2 rounded-lg border border-text-muted/15 bg-black/35 px-4 py-2 text-xs text-text-muted backdrop-blur-xs"
+            style="--stagger: 1"
+          >
+            <span class="flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              <span><strong class="text-text">Verde:</strong> combinación completa válida</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-400" />
+              <span><strong class="text-text">Amarillo:</strong> encaja en alguna ruta, revisa el conjunto</span>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-400" />
+              <span><strong class="text-text">Rojo:</strong> no corresponde a ninguna solución</span>
+            </span>
           </div>
 
           <div class="animate-reveal-up w-full space-y-3 text-text" style="--stagger: 2">
